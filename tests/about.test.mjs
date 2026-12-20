@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { aboutPages } from "../src/about.mjs";
-import { rel, footer, TRUST_LINKS } from "../src/layout.mjs";
+import { rel, footer, TRUST_LINKS, esc } from "../src/layout.mjs";
 import { renderPages } from "../build.mjs";
 import { loadData } from "../scripts/validate-data.mjs";
 
@@ -43,7 +43,10 @@ test("trust pages: error reports offer email once contact_email is set", () => {
 });
 
 test("trust pages: empty ledger and log say so", () => {
-  const pages = aboutPages(data());
+  const d = data();
+  d.funding = [];
+  d.corrections = [];
+  const pages = aboutPages(d);
   assert.match(pages.get("about/funding/index.html"), /Nothing has been recorded in this ledger yet/);
   assert.match(pages.get("about/corrections/index.html"), /No corrections have been published yet/);
 });
@@ -67,4 +70,11 @@ test("trust pages: methodology shows each date's status and source", () => {
   for (const date of d.dates) assert.ok(html.includes(`<td data-label="Event">${date.label}</td>`), date.label);
   assert.equal((html.match(/<td data-label="Status">Unconfirmed<\/td>/g) || []).length, d.dates.filter((x) => x.status === "unconfirmed").length);
   for (const s of d.sources) assert.ok(html.includes(s.url.replace(/&/g, "&amp;")), s.id);
+});
+
+test("trust pages: every recorded correction appears in the log", () => {
+  const d = data();
+  const html = aboutPages(d).get("about/corrections/index.html");
+  for (const c of d.corrections) assert.ok(html.includes(esc(c.now)), c.id);
+  if (d.corrections.length) assert.doesNotMatch(html, /No corrections have been published yet/);
 });

@@ -1,1 +1,18 @@
-[]
+[
+  {
+    "id": "count-lab-nw-2022-first-prefs",
+    "date": "2026-12-20",
+    "page": "count-lab/",
+    "page_title": "Moresby Count Lab",
+    "was": "Moresby North-West 2022: the leader had 26.7% of #1 votes (16,151) and the runner-up 18.3% (11,064).",
+    "now": "On the preliminary first-preference count (93% of polling teams), the leader had 26.6% of #1 votes (16,106) and the runner-up 18.3% (11,041). The earlier figures were running totals after three rounds of preferences, not #1 votes."
+  },
+  {
+    "id": "count-lab-ne-2022-first-prefs",
+    "date": "2026-12-20",
+    "page": "count-lab/",
+    "page_title": "Moresby Count Lab",
+    "was": "Moresby North-East 2022: the top two had about 10,500 and 10,200 #1 votes each.",
+    "now": "On the preliminary first-preference count (97% of polling teams), the top two had about 10,400 and 10,100 #1 votes each. The earlier figures were running totals after 31 rounds of preferences, not #1 votes."
+  }
+]
