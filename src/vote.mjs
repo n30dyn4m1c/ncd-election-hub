@@ -71,6 +71,7 @@ export function whichSeatHtml(data, lang = "en") {
     const list = places.filter((p) => p.seats.includes(s.id));
     return `  <section class="seat-places" aria-labelledby="seat-${esc(s.id)}">
     <h2 id="seat-${esc(s.id)}">${esc(s.name)}</h2>
+    <p><a href="../../seats/${esc(s.id)}/">${t.seatLink}: ${esc(s.name)}</a></p>
 ${list.length ? `    <ul class="places">\n${list.map(item).join("\n")}\n    </ul>` : `    <p class="empty">${t.noPlaces}</p>`}
   </section>`;
   });

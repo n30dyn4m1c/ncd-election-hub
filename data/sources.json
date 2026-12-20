@@ -25,10 +25,10 @@
     "title": "PNGEC: Moresby North-West Open 2022",
     "url": "https://results.pngec.picl.co.uk/58/Election-58.html",
     "archive_url": null,
-    "retrieved": null,
+    "retrieved": "2026-12-20",
     "licence": null,
     "official": false,
-    "note": "Hosted on a non-government domain. Replace with a results.pngec.gov.pg copy in U3."
+    "note": "Hosted on a non-government domain. The page is headed \"2022 National Election - Preliminary Results\", says \"These results are not final\" and was last updated 7 Aug 2022. Replace with a results.pngec.gov.pg copy in U3."
   },
   {
     "id": "pngec-2022-ne",

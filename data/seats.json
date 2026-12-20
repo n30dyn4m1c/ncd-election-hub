@@ -7,7 +7,8 @@
     "boundary_status": "unchanged",
     "enrolment": null,
     "official_candidate_count": null,
-    "sources": ["pngec-2022-reg", "national-reg-final"]
+    "sources": ["pngec-2022-reg", "national-reg-final"],
+    "result_2022": { "source": "pngec-2022-reg", "stage": null, "as_of": null, "ballots_cast": null, "informal_pct": null, "field_size": null, "leader_first_prefs": null }
   },
   {
     "id": "nw",
@@ -17,7 +18,8 @@
     "boundary_status": "changed",
     "enrolment": null,
     "official_candidate_count": null,
-    "sources": ["pngec-2022-nw", "national-new-electorates"]
+    "sources": ["pngec-2022-nw", "national-new-electorates"],
+    "result_2022": { "source": "pngec-2022-nw", "stage": "preliminary", "as_of": "2022-08-07", "ballots_cast": 63359, "informal_pct": 4.52, "field_size": 27, "leader_first_prefs": 16151 }
   },
   {
     "id": "ne",
@@ -27,7 +29,8 @@
     "boundary_status": "unchanged",
     "enrolment": null,
     "official_candidate_count": null,
-    "sources": ["pngec-2022-ne"]
+    "sources": ["pngec-2022-ne"],
+    "result_2022": { "source": "pngec-2022-ne", "stage": null, "as_of": null, "ballots_cast": null, "informal_pct": null, "field_size": null, "leader_first_prefs": null }
   },
   {
     "id": "south",
@@ -37,7 +40,8 @@
     "boundary_status": "unchanged",
     "enrolment": null,
     "official_candidate_count": null,
-    "sources": ["pngec-2022-south"]
+    "sources": ["pngec-2022-south"],
+    "result_2022": { "source": "pngec-2022-south", "stage": null, "as_of": null, "ballots_cast": null, "informal_pct": null, "field_size": null, "leader_first_prefs": null }
   },
   {
     "id": "mk",
@@ -47,6 +51,7 @@
     "boundary_status": "pending",
     "enrolment": null,
     "official_candidate_count": null,
-    "sources": ["national-new-electorates"]
+    "sources": ["national-new-electorates"],
+    "result_2022": null
   }
 ]

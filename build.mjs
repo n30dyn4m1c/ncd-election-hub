@@ -10,6 +10,7 @@ import { formatDate, formatSpan } from "./src/dates.mjs";
 import { aboutPages } from "./src/about.mjs";
 import { datesPages } from "./src/dates-page.mjs";
 import { votePages } from "./src/vote.mjs";
+import { seatPages } from "./src/seats.mjs";
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 
@@ -21,7 +22,7 @@ const dateSpans = (dates, opts, indent) =>
 
 const seatCard = (s) => {
   const tag = s.boundary_status === "pending" ? '<span class="tag">Boundaries pending</span>' : "";
-  return `    <div class="card"><h3>${esc(s.name)}</h3><p>${esc(s.blurb)}</p>${tag}</div>`;
+  return `    <a class="card tool" href="seats/${esc(s.id)}/"><h3>${esc(s.name)}</h3><p>${esc(s.blurb)}</p>${tag}</a>`;
 };
 
 /** Fill {{@token}} placeholders. Throws on any token it does not know. */
@@ -64,6 +65,7 @@ export function renderPages(root = ROOT) {
   for (const [path, html] of aboutPages(data)) pages.set(path, html);
   for (const [path, body] of datesPages(data)) pages.set(path, body);
   for (const [path, html] of votePages(data)) pages.set(path, html);
+  for (const [path, html] of seatPages(data)) pages.set(path, html);
   pages.set("assets/site.css", read("assets/site.css"));
   return pages;
 }

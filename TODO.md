@@ -3,7 +3,7 @@
 _Claude Code keeps this file updated. Read it first in every session, after SPECS.md and AGENTS.md._
 
 ## Status
-**Current milestone:** M3
+**Current milestone:** M4
 **Last updated:** 2026-12-20
 **Blockers / questions for the owner:** see Blockers below
 
@@ -34,12 +34,12 @@ _Claude Code keeps this file updated. Read it first in every session, after SPEC
 - [x] Verify: `npm run check` prints `places: OK`; `npm run check:browser`
 
 ### M3: Seat pages (V1)
-- [ ] Check each PNGEC 2022 result link in `sources.json`; where reachable, record a minimal verified 2022 summary in `data/seats.json` (new fields, validator + tests updated) with `retrieved` dates on the sources. Where not reachable or not clear, leave `null` and log it under Blockers
-- [ ] Generate `/seats/<id>/` for all five seats: kind, areas from `places.json`, key dates, 2022 summary or "not yet captured", candidate placeholder (no names), sources; honest pending section for Motu-Koita
-- [ ] Make home seat cards (`{{@seats}}`) link to the seat pages
-- [ ] `data-job="seat-2022"` on the 2022 section; update `tests/jobs.json`
-- [ ] Test named `seat pages`: five pages render, each shows its seat name and sources, Motu-Koita shows the pending note
-- [ ] Verify: `npm run check`, `npm run check:browser`
+- [x] Check each PNGEC 2022 result link in `sources.json`; where reachable, record a minimal verified 2022 summary in `data/seats.json` (new fields, validator + tests updated) with `retrieved` dates on the sources. Where not reachable or not clear, leave `null` and log it under Blockers
+- [x] Generate `/seats/<id>/` for all five seats: kind, areas from `places.json`, key dates, 2022 summary or "not yet captured", candidate placeholder (no names), sources; honest pending section for Motu-Koita
+- [x] Make home seat cards (`{{@seats}}`) link to the seat pages
+- [x] `data-job="seat-2022"` on the 2022 section; update `tests/jobs.json`
+- [x] Test named `seat pages`: five pages render, each shows its seat name and sources, Motu-Koita shows the pending note
+- [x] Verify: `npm run check`, `npm run check:browser`
 
 ### M4: How to vote and practice ballot (V3)
 - [ ] Find and record official sources for formality rules and for checking enrolment (Organic Law, PNGEC). Add to `sources.json` with retrieval dates. If not confirmable, mark the rule unconfirmed on the page and log under Blockers
@@ -58,13 +58,15 @@ _Claude Code keeps this file updated. Read it first in every session, after SPEC
 - [ ] Verify: `gh pr checks` shows `check` and `browser` green; tick every SPECS.md "Definition of done" box
 
 ## Blockers
-- **Network: official sources unreachable from this session.** The sandbox proxy refuses pngec.gov.pg, results.pngec.gov.pg, paclii.org and thenational.com.pg, and the web-fetch route cannot resolve them either (`ENOTFOUND`). So far this blocks: PNGEC 2022 result figures (M3), Organic Law formality rules and PNGEC enrolment checks (M4). Until reached, those values stay `null` / unconfirmed. A web search (not an official source) points to Organic Law s153 and s163 ("Informal ballot-papers") as the sections to read.
-
+- **Network (partly resolved).** The owner approved a new `ncd-election-hub` environment allowing PNGEC and PacLII hosts. Results now: `pngec.gov.pg` has an **expired TLS certificate** (not bypassed); `results.pngec.gov.pg` returns **502** from upstream; `www.paclii.org` returns a **Cloudflare block page**; `pacliirms.austlii.edu.au` **resets the connection**. Only `results.pngec.picl.co.uk` (the North-West mirror) answers.
+- **2022 results for NE, South and Regional not captured.** Their recorded sources are on `results.pngec.gov.pg`, which is unreachable, so `result_2022` figures stay `null` and the pages say "Not yet captured". The picl.co.uk mirror also serves copies of these pages (`56/`, `57/`, `113/`). **Owner question:** may the site add those mirror pages as new, non-official sources (labelled like the NW one), or wait for results.pngec.gov.pg?
+- **North-West 2022 figures are preliminary.** The only reachable source is headed "2022 National Election - Preliminary Results", says "These results are not final" and was last updated 7 Aug 2022 (3 elimination rounds). The page shows ballots cast, informal %, field size and the first-preference leader, labelled preliminary and unofficial. It shows no declared winner, so the site makes no winner claim.
 ## Progress log
 <!-- Append one short entry per work block: what was done, what was verified, what's next. Newest at the bottom. -->
 - 2026-12-20 M0: branch made from `main`; SPECS/TODO committed. Baseline `npm run check`: 29 tests pass; validator areas OK; build 8 files; site areas pages/footer/links/hosts/budget OK; `jobs: funding, corrections, lpv-win OK (17 planned)`. `npm ci && npm run check:browser`: all 7 pages OK (Chromium preinstalled). Sandbox network blocks pngec.gov.pg, results.pngec.gov.pg, paclii.org, thenational.com.pg; source checks go through the web-fetch route instead. Next: M1.
 - 2026-12-20 M1: `/dates/` (`src/dates-page.mjs`) lists each date with status, source and a change list (empty state); `when-where` and `whats-changed` sections; `dates/ncd-2027.ics` with one all-day VEVENT per date (CRLF, folded at 75 octets, UID `<id>-2027@ncd-election-hub`, DTEND exclusive). Home links to it. Validator checks `previous.end` / `previous.changed_on`. Tests `ics` and `dates page` added. `npm run check`: 34 pass, jobs line adds when-where, whats-changed. `check:browser`: 8 pages OK. Next: M2.
 - 2026-12-20 M2: `data/places.json` (19 places, one per Count Lab area name, read from `AREAS` without touching the engine), validated (`places: OK`, must-fail fixtures). New source `count-lab-areas` (not official). `/vote/which-seat/` groups places by Open seat with a confidence tag, cross-references places that share a name, and has a type-ahead filter hidden without JS. Home links to it. Test `place lookup` added. `npm run check`: 40 pass, jobs adds which-seat. `check:browser`: 9 pages OK; filter checked by hand in Playwright. Next: M3.
+- 2026-12-20 M3: `/seats/<id>/` for all five seats (`src/seats.mjs`): kind, areas from places.json with confidence, boundaries (Motu-Koita pending section), key dates, 2022 section (`data-job="seat-2022"`), candidate placeholder with no names, sources. `seats.json` gains `result_2022` (null for Motu-Koita; per-figure nulls until checked) with validator checks and tests. NW filled from its recorded mirror source (retrieved 2026-12-20). Home seat cards and which-seat link to seat pages. Test `seat pages` added. `npm run check`: 45 pass, jobs adds seat-2022. `check:browser`: 14 pages OK. Next: M4.
 
 ## Decisions
 <!-- Non-obvious choices made during the run, each with a one-line reason. -->
@@ -76,4 +78,7 @@ _Claude Code keeps this file updated. Read it first in every session, after SPEC
 - Any place that shares a name with a Motu-Koita grouping (Hanuabada, Tatana, Baruni, Pari, Vabukori, Korobosea, Napa Napa) is `unconfirmed`, not `derived`: Motu-Koita's boundaries are not published, so its 2027 seat is not known. The page links each such pair ("Also listed as … under Motu-Koita").
 - The `count-lab-areas` source points at Count Lab's source file on GitHub, because the groupings live there; it is marked not official.
 - Places do not list NCD Regional: every NCD voter is in it, and the page says so from the Regional seat's blurb.
+- 2022 figures are stored as printed on the source (informal as a percentage, not converted to a count), with `stage` and `as_of` so preliminary figures can never be shown as final. "First preferences for the leading candidate" replaces "winner's first preferences": the only reachable source shows no declaration.
+- No 2022 candidate is named on seat pages. A 2022 winner is likely a 2027 prospective candidate, and the kickoff asks to name none.
+- `seat-2022` job points at `seats/nw/`; every seat page carries the marker.
 - Page copy for new pages sits in a `COPY` object keyed by language, with a `lang` argument on the generator, so Tok Pisin can be added later without restructuring.

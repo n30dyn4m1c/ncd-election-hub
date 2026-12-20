@@ -97,3 +97,20 @@ test("data validation: a place is official only with an official source", () => 
   d.places[0].source = "pngec-home";
   assert.deepEqual(validate(d).places, []);
 });
+
+test("data validation: 2022 figures need a stage, a date and a retrieved source", () => {
+  const d = fresh();
+  const ne = d.seats.find((s) => s.id === "ne");
+  ne.result_2022.ballots_cast = 1000; // figures with no stage or date, from an unretrieved source
+  let e = validate(d).seats.join("\n");
+  for (const re of [/figures need a stage/, /as_of must be/, /needs a retrieved date/]) assert.match(e, re);
+  ne.result_2022.stage = "final";
+  ne.result_2022.as_of = "2022-08-01";
+  d.sources.find((s) => s.id === ne.result_2022.source).retrieved = "2026-12-20";
+  assert.deepEqual(validate(d).seats, []);
+  ne.result_2022.informal_pct = 140;
+  ne.result_2022.field_size = 2.5;
+  ne.result_2022.source = "nope";
+  e = validate(d).seats.join("\n");
+  for (const re of [/informal_pct must be a percentage/, /field_size must be a whole number/, /source "nope" does not resolve/]) assert.match(e, re);
+});
