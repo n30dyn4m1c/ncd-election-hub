@@ -1,6 +1,9 @@
 // F1: golden baseline for the Count Lab engine. Any change to a seat's
 // simulated output fails this test. Recorded 2026-11-15 in the implementation
 // plan (section 7) and re-run unchanged before the engine was touched.
+// Updated 2026-12-20 (owner approved): North-West and North-East 2022 shares
+// (`top`, `tailMass`) were post-elimination running totals; they are now the
+// first-preference shares from the PNGEC results pages. Only nw and ne change.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -8,8 +11,8 @@ import vm from "node:vm";
 import { renderPages } from "../build.mjs";
 
 const GOLDEN = [
-  "nw C=27 winner=1 rounds=25 exhausted=253 live=1359",
-  "ne C=76 winner=1 rounds=75 exhausted=924 live=703",
+  "nw C=27 winner=1 rounds=25 exhausted=254 live=1358",
+  "ne C=76 winner=1 rounds=75 exhausted=937 live=690",
   "south C=8 winner=1 rounds=1 exhausted=0 live=1563",
   "reg C=29 winner=1 rounds=28 exhausted=515 live=1058",
   "mk C=6 winner=1 rounds=5 exhausted=245 live=1370",
