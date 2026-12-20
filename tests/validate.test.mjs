@@ -100,7 +100,8 @@ test("data validation: a place is official only with an official source", () => 
 
 test("data validation: 2022 figures need a stage, a date and a retrieved source", () => {
   const d = fresh();
-  const ne = d.seats.find((s) => s.id === "ne");
+  const ne = d.seats.find((s) => s.id === "reg"); // a seat with no 2022 figures recorded yet
+  assert.equal(ne.result_2022.stage, null);
   ne.result_2022.ballots_cast = 1000; // figures with no stage or date, from an unretrieved source
   let e = validate(d).seats.join("\n");
   for (const re of [/figures need a stage/, /as_of must be/, /needs a retrieved date/]) assert.match(e, re);

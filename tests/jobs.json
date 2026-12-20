@@ -5,9 +5,9 @@
 
   { "id": "which-seat", "audience": "voters", "job": "Which seat am I in", "status": "live", "page": "vote/which-seat/" },
   { "id": "who-is-standing", "audience": "voters", "job": "Who is standing in my seat", "status": "planned", "subtask": "V5" },
-  { "id": "formal-ballot", "audience": "voters", "job": "How do I mark a formal 1-2-3 ballot", "status": "live", "page": "vote/" },
+  { "id": "formal-ballot", "audience": "voters", "job": "How do I mark a formal 1-2-3 ballot", "status": "planned", "subtask": "V3" },
   { "id": "when-where", "audience": "voters", "job": "When and where do I vote", "status": "live", "page": "dates/" },
-  { "id": "enrolment", "audience": "voters", "job": "How do I check my enrolment", "status": "live", "page": "vote/" },
+  { "id": "enrolment", "audience": "voters", "job": "How do I check my enrolment", "status": "planned", "subtask": "V3" },
   { "id": "whats-changed", "audience": "voters", "job": "What changed since last week", "status": "live", "page": "dates/" },
   { "id": "who-won", "audience": "voters", "job": "Who won and by how much", "status": "planned", "subtask": "M3" },
   { "id": "nomination-rules", "audience": "candidates", "job": "What are the nomination rules and dates", "status": "planned", "subtask": "U1" },

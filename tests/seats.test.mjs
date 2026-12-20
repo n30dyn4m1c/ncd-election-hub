@@ -31,8 +31,8 @@ test("seat pages: Motu-Koita says its boundaries are pending and has no 2022 res
 
 test("seat pages: 2022 figures appear only once recorded, with their stage", () => {
   const d = data();
-  const ne = d.seats.find((s) => s.id === "ne");
-  assert.match(seatHtml(ne, d), /Not yet captured/);
+  const reg = d.seats.find((s) => s.id === "reg");
+  assert.match(seatHtml(reg, d), /Not yet captured/);
   const nw = d.seats.find((s) => s.id === "nw");
   const html = seatHtml(nw, d);
   assert.match(html, /Preliminary figures, not the final result<\/b>, last updated 7 Aug 2022/);
@@ -41,6 +41,11 @@ test("seat pages: 2022 figures appear only once recorded, with their stage", () 
   assert.match(html, /Candidates: <b>27<\/b>/);
   assert.match(html, /unofficial copy/);
   assert.doesNotMatch(html, /winner/i);
+  // A leader's first-preference figure is shown only where the source shows the count concluded on first preferences.
+  assert.doesNotMatch(html, /First preferences for the leading candidate/);
+  const south = seatHtml(d.seats.find((s) => s.id === "south"), d);
+  assert.match(south, /First preferences for the leading candidate: <b>28,111<\/b>/);
+  assert.match(south, /Ballots cast: <b>50,658<\/b>/);
 });
 
 test("seat pages: areas come from places.json with their confidence", () => {

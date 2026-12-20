@@ -51,6 +51,39 @@
     "official": true
   },
   {
+    "id": "pngec-2022-ne-mirror",
+    "publisher": "PNG Electoral Commission (mirror)",
+    "title": "PNGEC: Moresby North-East Open 2022 (mirror)",
+    "url": "https://results.pngec.picl.co.uk/56/Election-56.html",
+    "archive_url": null,
+    "retrieved": "2026-12-20",
+    "licence": null,
+    "official": false,
+    "note": "Unofficial copy of PNGEC's 2022 results site, hosted on a non-government domain. The page is headed \"2022 National Election - Preliminary Results\", says \"These results are not final\" and was last updated 6 Aug 2022. Its first-preference table covers 96.52% of polling teams; the summary shows 31 elimination rounds."
+  },
+  {
+    "id": "pngec-2022-south-mirror",
+    "publisher": "PNG Electoral Commission (mirror)",
+    "title": "PNGEC: Moresby South Open 2022 (mirror)",
+    "url": "https://results.pngec.picl.co.uk/57/Election-57.html",
+    "archive_url": null,
+    "retrieved": "2026-12-20",
+    "licence": null,
+    "official": false,
+    "note": "Unofficial copy of PNGEC's 2022 results site, hosted on a non-government domain. The page is headed \"2022 National Election - Preliminary Results\", says \"These results are not final\" and was last updated 28 Jul 2022. The count concluded after first preferences, with the winner shown as declared."
+  },
+  {
+    "id": "pngec-2022-reg-mirror",
+    "publisher": "PNG Electoral Commission (mirror)",
+    "title": "PNGEC: NCD Regional 2022 (mirror)",
+    "url": "https://results.pngec.picl.co.uk/113/Election-113.html",
+    "archive_url": null,
+    "retrieved": "2026-12-20",
+    "licence": null,
+    "official": false,
+    "note": "Unofficial copy of PNGEC's 2022 results site, hosted on a non-government domain. The page is headed \"2022 National Election - Preliminary Results\", says \"These results are not final\" and was last updated 5 Aug 2022. A partial count: \"Estimated % Counted: 58.12%\". Not used for the 2022 summary."
+  },
+  {
     "id": "national-reg-final",
     "publisher": "The National",
     "title": "The National: NCD Regional final count",

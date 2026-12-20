@@ -25,7 +25,7 @@ const COPY = {
     datesMore: "All dates, what has changed, and a calendar file",
     resultH: "The 2022 result",
     resultNew: "This is a new seat, so it has no 2022 result.",
-    resultNone: (link) => `Not yet captured. This site has not yet checked the 2022 figures for this seat. They are published at ${link}.`,
+    resultNone: (link) => `Not yet captured. This site has not yet recorded checked 2022 figures for this seat. They are published at ${link}.`,
     stage: { preliminary: "Preliminary figures, not the final result", final: "Final result" },
     asOf: (d) => `last updated ${d}`,
     ballots: "Ballots cast",

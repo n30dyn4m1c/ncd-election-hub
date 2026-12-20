@@ -41,7 +41,7 @@ The plan's "needed by" date for V1 and V3 is 1 March 2027. Nominations are liste
 
 ## Definition of done
 - [x] `npm run check` exits 0 and every area line reads `OK`, including `places: OK` from the validator.
-- [x] The `jobs:` line from `check-site` lists `seat-2022`, `which-seat`, `formal-ballot`, `enrolment`, `when-where` and `whats-changed` as live, alongside the existing three; each has `data-job="<id>"` on its page and is within two links of home.
+- [x] The `jobs:` line from `check-site` lists `seat-2022`, `which-seat`, `formal-ballot`, `enrolment`, `when-where` and `whats-changed` as live, alongside the existing three; each has `data-job="<id>"` on its page and is within two links of home. _(2026-12-20: owner set `formal-ballot` and `enrolment` back to planned until the ballot rules are sourced; their markers stay on `/vote/`.)_
 - [x] `npm ci && npm run check:browser` passes: every line starts `OK` for all new pages (360 px, JS on and off, axe light and dark, theme switch, no overflow).
 - [x] New named tests pass: `node --test --test-name-pattern="seat pages"`, `="place lookup"`, `="ballot formality"`, `="ics"`.
 - [x] `_site/seats/{nw,ne,south,reg,mk}/index.html`, `_site/vote/index.html`, `_site/vote/which-seat/index.html`, `_site/dates/index.html` and `_site/dates/ncd-2027.ics` exist; `grep -c 'BEGIN:VEVENT' _site/dates/ncd-2027.ics` equals the number of dated entries in `data/dates.json`.
