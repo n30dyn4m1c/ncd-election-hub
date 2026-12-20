@@ -3,11 +3,14 @@
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { CHECK_KINDS } from "../src/ballot.mjs";
 
 export const DATE_STATUSES = ["unconfirmed", "announced", "gazetted", "changed"];
 export const BOUNDARY_STATUSES = ["unchanged", "changed", "pending"];
 export const SEAT_KINDS = ["open", "regional"];
 export const RESULT_STAGES = ["preliminary", "final"];
+export const RULE_STATUSES = ["confirmed", "unconfirmed"];
+export const RULE_GROUPS = ["marking", "formality", "enrolment"];
 export const PLACE_CONFIDENCE = ["official", "derived", "unconfirmed"];
 export const FUNDING_KINDS = ["enhanced-profile", "briefing", "sponsorship", "grant", "partnership", "test"];
 
@@ -19,7 +22,7 @@ export function loadData(dir) {
   const read = (f) => JSON.parse(readFileSync(join(dir, f), "utf8"));
   return {
     sources: read("sources.json"), dates: read("dates.json"), seats: read("seats.json"),
-    places: read("places.json"), funding: read("funding.json"), corrections: read("corrections.json"), config: read("config.json"),
+    places: read("places.json"), ballot: read("ballot.json"), funding: read("funding.json"), corrections: read("corrections.json"), config: read("config.json"),
   };
 }
 
@@ -122,6 +125,34 @@ function checkPlaces(places, byId, seatIds, err) {
   });
 }
 
+/** Ballot and enrolment rules: a rule's wording and check exist only once an official source backs it. */
+function checkBallot(rules, byId, err) {
+  if (!Array.isArray(rules)) return err("must be an array");
+  const seen = new Set();
+  rules.forEach((r, i) => {
+    const at = `ballot[${i}]${r && r.id ? ` (${r.id})` : ""}`;
+    if (!r || typeof r.id !== "string" || !r.id) return err(`${at}: missing id`);
+    if (seen.has(r.id)) err(`${at}: duplicate id`);
+    seen.add(r.id);
+    if (!RULE_GROUPS.includes(r.group)) err(`${at}: group must be one of ${RULE_GROUPS.join(", ")}`);
+    if (!RULE_STATUSES.includes(r.status)) err(`${at}: status must be one of ${RULE_STATUSES.join(", ")}`);
+    if (r.status === "confirmed") {
+      const src = byId.get(r.source);
+      if (!src) err(`${at}: source "${r.source}" does not resolve`);
+      else if (!src.official) err(`${at}: a confirmed rule needs an official source; "${r.source}" is not`);
+      if (typeof r.text !== "string" || !r.text) err(`${at}: a confirmed rule needs its text`);
+    } else {
+      for (const k of ["text", "source", "check"]) if (r[k] !== null) err(`${at}: an unconfirmed rule must leave ${k} null`);
+    }
+    if (r.section !== null && (typeof r.section !== "string" || !r.section)) err(`${at}: section must be text or null`);
+    if (r.check !== null && r.check !== undefined) {
+      const params = CHECK_KINDS[r.check.kind];
+      if (!params) err(`${at}: check kind must be one of ${Object.keys(CHECK_KINDS).join(", ")}`);
+      else for (const k of params) if (!(Number.isInteger(r.check[k]) && r.check[k] > 0)) err(`${at}: check needs a whole number ${k}`);
+    }
+  });
+}
+
 function checkFunding(funding, err) {
   if (!Array.isArray(funding)) return err("must be an array");
   const seen = new Set();
@@ -153,7 +184,7 @@ function checkCorrections(corrections, err) {
 
 /** Returns { area: [error, ...] } for each area, in print order. */
 export function validate(data) {
-  const out = { sources: [], dates: [], seats: [], places: [], funding: [], corrections: [], config: [] };
+  const out = { sources: [], dates: [], seats: [], places: [], ballot: [], funding: [], corrections: [], config: [] };
   const errFor = (area) => (msg) => out[area].push(msg);
   checkSources(data.sources, errFor("sources"));
   const byId = new Map((Array.isArray(data.sources) ? data.sources : []).filter((s) => s && s.id).map((s) => [s.id, s]));
@@ -161,6 +192,7 @@ export function validate(data) {
   checkSeats(data.seats, byId, errFor("seats"));
   const seatIds = new Set((Array.isArray(data.seats) ? data.seats : []).filter((s) => s && s.id).map((s) => s.id));
   checkPlaces(data.places, byId, seatIds, errFor("places"));
+  checkBallot(data.ballot, byId, errFor("ballot"));
   checkFunding(data.funding, errFor("funding"));
   checkCorrections(data.corrections, errFor("corrections"));
   const c = data.config, cerr = errFor("config");

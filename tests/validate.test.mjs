@@ -8,7 +8,7 @@ const fresh = () => structuredClone(loadData(DATA));
 const errors = (data) => Object.values(validate(data)).flat();
 
 test("data validation: repository data is clean", () => {
-  assert.deepEqual(validate(fresh()), { sources: [], dates: [], seats: [], places: [], funding: [], corrections: [], config: [] });
+  assert.deepEqual(validate(fresh()), { sources: [], dates: [], seats: [], places: [], ballot: [], funding: [], corrections: [], config: [] });
 });
 
 test("data validation: a gazetted date needs an official source", () => {
@@ -113,4 +113,30 @@ test("data validation: 2022 figures need a stage, a date and a retrieved source"
   ne.result_2022.source = "nope";
   e = validate(d).seats.join("\n");
   for (const re of [/informal_pct must be a percentage/, /field_size must be a whole number/, /source "nope" does not resolve/]) assert.match(e, re);
+});
+
+test("data validation: a ballot rule is confirmed only with an official source and its text", () => {
+  const d = fresh();
+  const r = d.ballot[0];
+  r.status = "confirmed"; // no source, no text
+  let e = validate(d).ballot.join("\n");
+  assert.match(e, /source "null" does not resolve/);
+  assert.match(e, /needs its text/);
+  r.source = "devpolicy-dp101"; // not official
+  r.text = "Some rule.";
+  assert.match(validate(d).ballot.join("\n"), /needs an official source/);
+  r.source = "pngec-home";
+  r.check = { kind: "min-preferences", n: 0 };
+  assert.match(validate(d).ballot.join("\n"), /whole number n/);
+  r.check = { kind: "min-preferences", n: 3 };
+  assert.deepEqual(validate(d).ballot, []);
+});
+
+test("data validation: an unconfirmed ballot rule carries no wording, source or check", () => {
+  const d = fresh();
+  d.ballot[1].text = "Written from memory.";
+  d.ballot[1].check = { kind: "guess" };
+  d.ballot.push({ ...d.ballot[0] });
+  const e = validate(d).ballot.join("\n");
+  for (const re of [/must leave text null/, /must leave check null/, /check kind must be one of/, /duplicate id/]) assert.match(e, re);
 });

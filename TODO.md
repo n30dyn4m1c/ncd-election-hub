@@ -3,7 +3,7 @@
 _Claude Code keeps this file updated. Read it first in every session, after SPECS.md and AGENTS.md._
 
 ## Status
-**Current milestone:** M4
+**Current milestone:** M5
 **Last updated:** 2026-12-20
 **Blockers / questions for the owner:** see Blockers below
 
@@ -42,13 +42,13 @@ _Claude Code keeps this file updated. Read it first in every session, after SPEC
 - [x] Verify: `npm run check`, `npm run check:browser`
 
 ### M4: How to vote and practice ballot (V3)
-- [ ] Find and record official sources for formality rules and for checking enrolment (Organic Law, PNGEC). Add to `sources.json` with retrieval dates. If not confirmable, mark the rule unconfirmed on the page and log under Blockers
-- [ ] Put the rules in data (e.g. `data/ballot.json` or within a page module) so they are not literals and a Tok Pisin version can reuse the structure
-- [ ] Generate `/vote/`: how to mark 1-2-3, formal vs informal, how to check enrolment; print stylesheet for a one-page printout
-- [ ] Practice ballot as a progressive enhancement (inline script, no network, no storage), reporting formal or informal and why, using a pure function that mirrors the sourced rules
-- [ ] `data-job="formal-ballot"` and `data-job="enrolment"`; link `/vote/` from home; link which-seat from `/vote/`
-- [ ] Test named `ballot formality` covering each sourced rule, with formal and informal cases
-- [ ] Verify: `npm run check`, `npm run check:browser` (JS off: page readable, ballot section explains itself)
+- [x] Find and record official sources for formality rules and for checking enrolment (Organic Law, PNGEC). Add to `sources.json` with retrieval dates. If not confirmable, mark the rule unconfirmed on the page and log under Blockers
+- [x] Put the rules in data (e.g. `data/ballot.json` or within a page module) so they are not literals and a Tok Pisin version can reuse the structure
+- [x] Generate `/vote/`: how to mark 1-2-3, formal vs informal, how to check enrolment; print stylesheet for a one-page printout
+- [x] Practice ballot as a progressive enhancement (inline script, no network, no storage), reporting formal or informal and why, using a pure function that mirrors the sourced rules
+- [x] `data-job="formal-ballot"` and `data-job="enrolment"`; link `/vote/` from home; link which-seat from `/vote/`
+- [x] Test named `ballot formality` covering each sourced rule, with formal and informal cases
+- [x] Verify: `npm run check`, `npm run check:browser` (JS off: page readable, ballot section explains itself)
 
 ### M5: Finish and PR
 - [ ] Update `README.md` path table and commands for new pages and data files
@@ -61,12 +61,16 @@ _Claude Code keeps this file updated. Read it first in every session, after SPEC
 - **Network (partly resolved).** The owner approved a new `ncd-election-hub` environment allowing PNGEC and PacLII hosts. Results now: `pngec.gov.pg` has an **expired TLS certificate** (not bypassed); `results.pngec.gov.pg` returns **502** from upstream; `www.paclii.org` returns a **Cloudflare block page**; `pacliirms.austlii.edu.au` **resets the connection**. Only `results.pngec.picl.co.uk` (the North-West mirror) answers.
 - **2022 results for NE, South and Regional not captured.** Their recorded sources are on `results.pngec.gov.pg`, which is unreachable, so `result_2022` figures stay `null` and the pages say "Not yet captured". The picl.co.uk mirror also serves copies of these pages (`56/`, `57/`, `113/`). **Owner question:** may the site add those mirror pages as new, non-official sources (labelled like the NW one), or wait for results.pngec.gov.pg?
 - **North-West 2022 figures are preliminary.** The only reachable source is headed "2022 National Election - Preliminary Results", says "These results are not final" and was last updated 7 Aug 2022 (3 elimination rounds). The page shows ballots cast, informal %, field size and the first-preference leader, labelled preliminary and unofficial. It shows no declared winner, so the site makes no winner claim.
+- **Ballot formality and enrolment rules are all unconfirmed.** No official text could be read: PacLII (Cloudflare block), pacliirms.austlii.edu.au (connection reset here, `ENOTFOUND` via web-fetch), pngec.gov.pg (expired certificate). The four rules in `data/ballot.json` (`how-to-mark`, `how-many-preferences`, `informal-ballots`, `check-enrolment`) stay `unconfirmed` with `text`, `source` and `check` null; `/vote/` says "Not yet confirmed" for each and points to PNGEC. The practice ballot is built and tested with fixture rules but does not render until a rule is confirmed. A search (not official) points to Organic Law s153 and s163 ("Informal ballot-papers") and the 2002 LPV amendment as the texts to read. **Owner action:** read those (or PNGEC voter material) from a network that reaches them, or allow a working host, then fill `text`, `source`, `section` and `check`.
+- **Jobs `formal-ballot` and `enrolment` are live but not yet answered.** The DoD asks for them live, and `/vote/` carries the markers. Today the page says the rules are not yet confirmed rather than answering the job. **Owner question:** keep them `live` or set them back to `planned` until the rules are sourced?
+
 ## Progress log
 <!-- Append one short entry per work block: what was done, what was verified, what's next. Newest at the bottom. -->
 - 2026-12-20 M0: branch made from `main`; SPECS/TODO committed. Baseline `npm run check`: 29 tests pass; validator areas OK; build 8 files; site areas pages/footer/links/hosts/budget OK; `jobs: funding, corrections, lpv-win OK (17 planned)`. `npm ci && npm run check:browser`: all 7 pages OK (Chromium preinstalled). Sandbox network blocks pngec.gov.pg, results.pngec.gov.pg, paclii.org, thenational.com.pg; source checks go through the web-fetch route instead. Next: M1.
 - 2026-12-20 M1: `/dates/` (`src/dates-page.mjs`) lists each date with status, source and a change list (empty state); `when-where` and `whats-changed` sections; `dates/ncd-2027.ics` with one all-day VEVENT per date (CRLF, folded at 75 octets, UID `<id>-2027@ncd-election-hub`, DTEND exclusive). Home links to it. Validator checks `previous.end` / `previous.changed_on`. Tests `ics` and `dates page` added. `npm run check`: 34 pass, jobs line adds when-where, whats-changed. `check:browser`: 8 pages OK. Next: M2.
 - 2026-12-20 M2: `data/places.json` (19 places, one per Count Lab area name, read from `AREAS` without touching the engine), validated (`places: OK`, must-fail fixtures). New source `count-lab-areas` (not official). `/vote/which-seat/` groups places by Open seat with a confidence tag, cross-references places that share a name, and has a type-ahead filter hidden without JS. Home links to it. Test `place lookup` added. `npm run check`: 40 pass, jobs adds which-seat. `check:browser`: 9 pages OK; filter checked by hand in Playwright. Next: M3.
 - 2026-12-20 M3: `/seats/<id>/` for all five seats (`src/seats.mjs`): kind, areas from places.json with confidence, boundaries (Motu-Koita pending section), key dates, 2022 section (`data-job="seat-2022"`), candidate placeholder with no names, sources. `seats.json` gains `result_2022` (null for Motu-Koita; per-figure nulls until checked) with validator checks and tests. NW filled from its recorded mirror source (retrieved 2026-12-20). Home seat cards and which-seat link to seat pages. Test `seat pages` added. `npm run check`: 45 pass, jobs adds seat-2022. `check:browser`: 14 pages OK. Next: M4.
+- 2026-12-20 M4: official sources still unreachable (see Blockers), so no rule is stated. `data/ballot.json` holds the four rules as `unconfirmed`; the validator requires an official source and text before `confirmed`. `src/ballot.mjs` `formality()` applies only confirmed rules with a `check`; the same function is inlined into the page. `/vote/` (data-job formal-ballot, enrolment) has a pending notice, per-rule "Not yet confirmed", practice-ballot placeholder, enrolment pointer to PNGEC, link to which-seat; print stylesheet gives one A4 page. Home links it. Test `ballot formality` (fixture rules for each check kind, formal and informal). `npm run check`: 52 pass, 9 jobs live. `check:browser`: 15 pages OK; also ran it on a scratch build with fixture confirmed rules (practice ballot OK, axe clean, JS off OK) and clicked through formal/informal cases. Next: M5.
 
 ## Decisions
 <!-- Non-obvious choices made during the run, each with a one-line reason. -->
@@ -81,4 +85,7 @@ _Claude Code keeps this file updated. Read it first in every session, after SPEC
 - 2022 figures are stored as printed on the source (informal as a percentage, not converted to a count), with `stage` and `as_of` so preliminary figures can never be shown as final. "First preferences for the leading candidate" replaces "winner's first preferences": the only reachable source shows no declaration.
 - No 2022 candidate is named on seat pages. A 2022 winner is likely a 2027 prospective candidate, and the kickoff asks to name none.
 - `seat-2022` job points at `seats/nw/`; every seat page carries the marker.
+- Ballot rules are data with a machine `check` (`first-preference`, `min-preferences`, `no-repeats`, `sequence`). The check kinds are generic mechanisms, not claims; their parameters (e.g. how many preferences) only enter data with an official source.
+- The practice ballot is not rendered while no rule is confirmed. A practice ballot judging by unsourced rules would break the charter.
+- The practice ballot uses six made-up candidates ("Candidate A"…) and select boxes rather than free number entry, which is easier on phones and clearer for screen readers.
 - Page copy for new pages sits in a `COPY` object keyed by language, with a `lang` argument on the generator, so Tok Pisin can be added later without restructuring.
