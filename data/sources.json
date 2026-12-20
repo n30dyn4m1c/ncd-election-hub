@@ -28,7 +28,7 @@
     "retrieved": "2026-12-20",
     "licence": null,
     "official": false,
-    "note": "Hosted on a non-government domain. The page is headed \"2022 National Election - Preliminary Results\", says \"These results are not final\" and was last updated 7 Aug 2022. Replace with a results.pngec.gov.pg copy in U3."
+    "note": "Hosted on a non-government domain. The page is headed \"2022 National Election - Preliminary Results\", says \"These results are not final\" and was last updated 7 Aug 2022. Replace with a results.pngec.gov.pg copy in U3. Its first-preference table's caption says 93.06% of polling teams, an estimate it says is lower where ballot boxes were combined; the table's formal and informal totals equal all 63,359 ballots cast."
   },
   {
     "id": "pngec-2022-ne",
@@ -59,7 +59,7 @@
     "retrieved": "2026-12-20",
     "licence": null,
     "official": false,
-    "note": "Unofficial copy of PNGEC's 2022 results site, hosted on a non-government domain. The page is headed \"2022 National Election - Preliminary Results\", says \"These results are not final\" and was last updated 6 Aug 2022. Its first-preference table covers 96.52% of polling teams; the summary shows 31 elimination rounds."
+    "note": "Unofficial copy of PNGEC's 2022 results site, hosted on a non-government domain. The page is headed \"2022 National Election - Preliminary Results\", says \"These results are not final\" and was last updated 6 Aug 2022. Its first-preference table's caption says 96.52% of polling teams, an estimate it says is lower where ballot boxes were combined; the table's formal and informal totals equal all 102,602 ballots cast. The summary shows 31 elimination rounds."
   },
   {
     "id": "pngec-2022-south-mirror",

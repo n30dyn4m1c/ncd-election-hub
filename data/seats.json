@@ -19,7 +19,7 @@
     "enrolment": null,
     "official_candidate_count": null,
     "sources": ["pngec-2022-nw", "national-new-electorates"],
-    "result_2022": { "source": "pngec-2022-nw", "stage": "preliminary", "as_of": "2022-08-07", "ballots_cast": 63359, "informal_pct": 4.52, "field_size": 27, "leader_first_prefs": null }
+    "result_2022": { "source": "pngec-2022-nw", "stage": "preliminary", "as_of": "2022-08-07", "ballots_cast": 63359, "informal_pct": 4.52, "field_size": 27, "leader_first_prefs": 16106 }
   },
   {
     "id": "ne",
@@ -30,7 +30,7 @@
     "enrolment": null,
     "official_candidate_count": null,
     "sources": ["pngec-2022-ne", "pngec-2022-ne-mirror"],
-    "result_2022": { "source": "pngec-2022-ne-mirror", "stage": "preliminary", "as_of": "2022-08-06", "ballots_cast": 102602, "informal_pct": 2.93, "field_size": 76, "leader_first_prefs": null }
+    "result_2022": { "source": "pngec-2022-ne-mirror", "stage": "preliminary", "as_of": "2022-08-06", "ballots_cast": 102602, "informal_pct": 2.93, "field_size": 76, "leader_first_prefs": 10391 }
   },
   {
     "id": "south",
