@@ -8,6 +8,7 @@ import { loadData } from "./scripts/validate-data.mjs";
 import { INDEPENDENCE, THEME_HEAD, footer, esc } from "./src/layout.mjs";
 import { formatDate, formatSpan } from "./src/dates.mjs";
 import { aboutPages } from "./src/about.mjs";
+import { datesPages } from "./src/dates-page.mjs";
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 
@@ -60,6 +61,7 @@ export function renderPages(root = ROOT) {
   pages.set("index.html", fill(read("home.html"), data, "src/home.html", "index.html"));
   pages.set("count-lab/index.html", fill(read("count-lab/index.html"), data, "src/count-lab/index.html", "count-lab/index.html"));
   for (const [path, html] of aboutPages(data)) pages.set(path, html);
+  for (const [path, body] of datesPages(data)) pages.set(path, body);
   pages.set("assets/site.css", read("assets/site.css"));
   return pages;
 }

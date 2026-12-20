@@ -70,3 +70,13 @@ test("data validation: contact_email is an address or null", () => {
   d.config.contact_email = "errors@example.org";
   assert.deepEqual(validate(d).config, []);
 });
+
+test("data validation: previous values and the change date are checked", () => {
+  const d = fresh();
+  d.dates[0].previous = { start: "someday", end: null };
+  assert.match(errors(d).join("\n"), /previous must be null or record previous\.start/);
+  d.dates[0].previous = { start: "2027-04-22", end: "2027-04-29", changed_on: "last week" };
+  assert.match(errors(d).join("\n"), /previous\.changed_on must be/);
+  d.dates[0].previous.changed_on = "2027-01-15";
+  assert.deepEqual(errors(d), []);
+});

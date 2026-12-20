@@ -55,6 +55,14 @@ function checkDates(dates, byId, err) {
     // U1 acceptance: a date is either backed by an official source or marked unconfirmed.
     else if (d.status !== "unconfirmed" && !src.official) err(`${at}: status "${d.status}" needs an official source; "${d.source}" is not`);
     if (d.status === "changed" && (!d.previous || !isIso(d.previous.start))) err(`${at}: a changed date must record previous.start`);
+    if (d.previous !== null && d.previous !== undefined) {
+      const p = d.previous;
+      if (typeof p !== "object" || !isIso(p.start)) err(`${at}: previous must be null or record previous.start`);
+      else {
+        if (p.end != null && !isIso(p.end)) err(`${at}: previous.end must be YYYY-MM-DD or null`);
+        if (p.changed_on != null && !isIso(p.changed_on)) err(`${at}: previous.changed_on must be YYYY-MM-DD or null`);
+      }
+    }
   });
 }
 
