@@ -18,7 +18,7 @@ const COPY = {
     boundaryH: "Boundaries",
     boundary: {
       unchanged: "No boundary change has been reported for 2027.",
-      changed: "The boundaries of this seat change for 2027. See the sources below for what has been reported.",
+      changed: "It has been reported that the boundaries of this seat change for 2027. See the sources below for what has been reported.",
       pending: "This is a new seat for 2027 and its boundaries have not been published yet, so it is not yet known exactly which suburbs and villages are in it. Every place listed above is marked as not confirmed for that reason. This page will be updated when the PNG Electoral Commission publishes the boundaries.",
     },
     datesH: "Key dates",

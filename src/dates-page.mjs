@@ -12,7 +12,7 @@ const COPY = {
     description: "Key dates for the 2027 election in the five NCD seats, how sure each one is, where it comes from, and what has changed. Add them to your calendar.",
     eyebrow: "Dates",
     h1: "Election dates",
-    lede: "When nominations, polling and the return of writs are due, how sure each date is, and where it comes from. PNG election timetables can move, so check the label on each date.",
+    lede: "Key dates for the 2027 election in the NCD, how sure each one is, and where it comes from. PNG election timetables can move, so check the label on each date.",
     datesH: "Key dates",
     status: "Status",
     source: "Source",
