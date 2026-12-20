@@ -23,3 +23,11 @@ export function formatSpan(entry, { withYear = true } = {}) {
   const left = a.y === b.y ? `${a.d} ${MONTHS[a.m]}` : `${a.d} ${MONTHS[a.m]} ${a.y}`;
   return `${left} – ${b.d} ${MONTHS[b.m]}${withYear || a.y !== b.y ? ` ${b.y}` : ""}`;
 }
+
+/** Plain-words label for each date status: "Short label: longer explanation". */
+export const STATUS_TEXT = {
+  unconfirmed: "Unconfirmed: reported, but not yet backed by an official source",
+  announced: "Announced by PNGEC",
+  gazetted: "Published in the National Gazette",
+  changed: "Changed from an earlier official date",
+};

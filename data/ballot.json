@@ -1,0 +1,6 @@
+[
+  { "id": "how-to-mark", "group": "marking", "status": "unconfirmed", "text": null, "source": null, "section": null, "check": null },
+  { "id": "how-many-preferences", "group": "marking", "status": "unconfirmed", "text": null, "source": null, "section": null, "check": null },
+  { "id": "informal-ballots", "group": "formality", "status": "unconfirmed", "text": null, "source": null, "section": null, "check": null },
+  { "id": "check-enrolment", "group": "enrolment", "status": "unconfirmed", "text": null, "source": null, "section": null, "check": null }
+]

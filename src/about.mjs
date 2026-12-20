@@ -1,15 +1,9 @@
 // F5: the trust pages under /about/, generated from data/.
 import { page, esc } from "./layout.mjs";
-import { formatSpan } from "./dates.mjs";
+import { formatSpan, STATUS_TEXT } from "./dates.mjs";
 
 const REPO = "https://github.com/n30dyn4m1c/ncd-election-hub";
 export const FUNDING_LABELS = { "enhanced-profile": "Enhanced candidate profile", "briefing": "Campaign briefing pack", "sponsorship": "Sponsorship", "grant": "Grant", "partnership": "Media or data partnership", "test": "Test payment" };
-const STATUS_TEXT = {
-  unconfirmed: "Unconfirmed: reported, but not yet backed by an official source",
-  announced: "Announced by PNGEC",
-  gazetted: "Published in the National Gazette",
-  changed: "Changed from an earlier official date",
-};
 
 const kina = (n) => "K" + Number(n).toLocaleString("en-US", { maximumFractionDigits: 2 });
 const longDate = (iso) => formatSpan({ start: iso, end: null });

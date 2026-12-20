@@ -1,0 +1,21 @@
+[
+  {"id": "gerehu", "name": "Gerehu (Stages 1-6)", "aliases": ["Gerehu"], "seats": ["nw"], "confidence": "derived", "source": "count-lab-areas"},
+  {"id": "morata", "name": "Morata and nearby settlements", "aliases": ["Morata"], "seats": ["nw"], "confidence": "derived", "source": "count-lab-areas"},
+  {"id": "tokarara-hohola", "name": "Tokarara and Hohola", "aliases": ["Tokarara", "Hohola"], "seats": ["nw"], "confidence": "derived", "source": "count-lab-areas"},
+  {"id": "waigani-university", "name": "Waigani and University", "aliases": ["Waigani", "University"], "seats": ["nw"], "confidence": "derived", "source": "count-lab-areas"},
+  {"id": "hanuabada-tatana-baruni", "name": "Hanuabada, Tatana and Baruni villages", "aliases": ["Hanuabada", "Tatana", "Baruni"], "seats": ["nw"], "confidence": "unconfirmed", "source": "count-lab-areas"},
+  {"id": "gordons", "name": "Gordons and Gordons North", "aliases": ["Gordons", "Gordons North"], "seats": ["ne"], "confidence": "derived", "source": "count-lab-areas"},
+  {"id": "saraga-six-mile-erima", "name": "Saraga, Six Mile and Erima", "aliases": ["Saraga", "Six Mile", "Erima"], "seats": ["ne"], "confidence": "derived", "source": "count-lab-areas"},
+  {"id": "eight-nine-mile", "name": "Eight Mile and Nine Mile", "aliases": ["Eight Mile", "Nine Mile"], "seats": ["ne"], "confidence": "derived", "source": "count-lab-areas"},
+  {"id": "bomana-laloki", "name": "Bomana and Laloki", "aliases": ["Bomana", "Laloki"], "seats": ["ne"], "confidence": "derived", "source": "count-lab-areas"},
+  {"id": "napa-napa", "name": "Napa Napa and outer villages", "aliases": ["Napa Napa"], "seats": ["ne", "mk"], "confidence": "unconfirmed", "source": "count-lab-areas"},
+  {"id": "hanuabada-poreporena-elevala", "name": "Hanuabada (Poreporena and Elevala)", "aliases": ["Hanuabada", "Poreporena", "Elevala"], "seats": ["mk"], "confidence": "unconfirmed", "source": "count-lab-areas"},
+  {"id": "tatana-baruni", "name": "Tatana and Baruni", "aliases": ["Tatana", "Baruni"], "seats": ["mk"], "confidence": "unconfirmed", "source": "count-lab-areas"},
+  {"id": "pari-vabukori", "name": "Pari and Vabukori", "aliases": ["Pari", "Vabukori"], "seats": ["mk"], "confidence": "unconfirmed", "source": "count-lab-areas"},
+  {"id": "korobosea-kirakira-taurama", "name": "Korobosea, Kirakira and Taurama villages", "aliases": ["Korobosea", "Kirakira", "Taurama"], "seats": ["mk"], "confidence": "unconfirmed", "source": "count-lab-areas"},
+  {"id": "town-konedobu-ela-beach", "name": "Town, Konedobu and Ela Beach", "aliases": ["Town", "Konedobu", "Ela Beach"], "seats": ["south"], "confidence": "derived", "source": "count-lab-areas"},
+  {"id": "boroko-korobosea-gabutu", "name": "Boroko, Korobosea and Gabutu", "aliases": ["Boroko", "Korobosea", "Gabutu"], "seats": ["south"], "confidence": "unconfirmed", "source": "count-lab-areas"},
+  {"id": "kila-kila-kaugere-sabama", "name": "Kila Kila, Kaugere and Sabama", "aliases": ["Kila Kila", "Kaugere", "Sabama"], "seats": ["south"], "confidence": "derived", "source": "count-lab-areas"},
+  {"id": "koki-badili", "name": "Koki and Badili", "aliases": ["Koki", "Badili"], "seats": ["south"], "confidence": "derived", "source": "count-lab-areas"},
+  {"id": "pari-vabukori-kila", "name": "Pari, Vabukori and Kila villages", "aliases": ["Pari", "Vabukori", "Kila"], "seats": ["south"], "confidence": "unconfirmed", "source": "count-lab-areas"}
+]
