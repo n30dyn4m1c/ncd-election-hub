@@ -40,14 +40,14 @@ The plan's "needed by" date for V1 and V3 is 1 March 2027. Nominations are liste
 - Changing any date's status or values, unless an official source is found and recorded (then also add a `corrections.json` entry if a published fact changes).
 
 ## Definition of done
-- [ ] `npm run check` exits 0 and every area line reads `OK`, including `places: OK` from the validator.
-- [ ] The `jobs:` line from `check-site` lists `seat-2022`, `which-seat`, `formal-ballot`, `enrolment`, `when-where` and `whats-changed` as live, alongside the existing three; each has `data-job="<id>"` on its page and is within two links of home.
-- [ ] `npm ci && npm run check:browser` passes: every line starts `OK` for all new pages (360 px, JS on and off, axe light and dark, theme switch, no overflow).
-- [ ] New named tests pass: `node --test --test-name-pattern="seat pages"`, `="place lookup"`, `="ballot formality"`, `="ics"`.
-- [ ] `_site/seats/{nw,ne,south,reg,mk}/index.html`, `_site/vote/index.html`, `_site/vote/which-seat/index.html`, `_site/dates/index.html` and `_site/dates/ncd-2027.ics` exist; `grep -c 'BEGIN:VEVENT' _site/dates/ncd-2027.ics` equals the number of dated entries in `data/dates.json`.
-- [ ] Engine golden test passes unchanged; `git diff main -- src/count-lab/index.html` shows no change inside `<script id="engine">`.
-- [ ] Every new fact in `data/` has a resolving source id; nothing is marked `official` or moved off `unconfirmed` without an `"official": true` source. Unverifiable items are `null`/`unconfirmed` and listed in TODO.md.
-- [ ] Branch `claude/voter-essentials` pushed, one PR open against `main`, and both CI jobs (`check`, `browser`) green on it.
+- [x] `npm run check` exits 0 and every area line reads `OK`, including `places: OK` from the validator.
+- [x] The `jobs:` line from `check-site` lists `seat-2022`, `which-seat`, `formal-ballot`, `enrolment`, `when-where` and `whats-changed` as live, alongside the existing three; each has `data-job="<id>"` on its page and is within two links of home.
+- [x] `npm ci && npm run check:browser` passes: every line starts `OK` for all new pages (360 px, JS on and off, axe light and dark, theme switch, no overflow).
+- [x] New named tests pass: `node --test --test-name-pattern="seat pages"`, `="place lookup"`, `="ballot formality"`, `="ics"`.
+- [x] `_site/seats/{nw,ne,south,reg,mk}/index.html`, `_site/vote/index.html`, `_site/vote/which-seat/index.html`, `_site/dates/index.html` and `_site/dates/ncd-2027.ics` exist; `grep -c 'BEGIN:VEVENT' _site/dates/ncd-2027.ics` equals the number of dated entries in `data/dates.json`.
+- [x] Engine golden test passes unchanged; `git diff main -- src/count-lab/index.html` shows no change inside `<script id="engine">`.
+- [x] Every new fact in `data/` has a resolving source id; nothing is marked `official` or moved off `unconfirmed` without an `"official": true` source. Unverifiable items are `null`/`unconfirmed` and listed in TODO.md.
+- [x] Branch `claude/voter-essentials` pushed, one PR open against `main`, and both CI jobs (`check`, `browser`) green on it.
 
 ## How to verify
 - Fast suite: `npm run check` (under a second).

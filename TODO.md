@@ -3,7 +3,7 @@
 _Claude Code keeps this file updated. Read it first in every session, after SPECS.md and AGENTS.md._
 
 ## Status
-**Current milestone:** M5
+**Current milestone:** done (PR #5 open; owner questions in Blockers)
 **Last updated:** 2026-12-20
 **Blockers / questions for the owner:** see Blockers below
 
@@ -54,8 +54,8 @@ _Claude Code keeps this file updated. Read it first in every session, after SPEC
 - [x] Update `README.md` path table and commands for new pages and data files
 - [x] Re-read all new copy against AGENTS.md "Writing and copy"; check no fact is a literal in a template
 - [x] Confirm engine untouched: `git diff main -- src/count-lab/index.html`
-- [ ] Push `claude/voter-essentials`; open one PR to `main` with a summary, the job list, and open Blockers
-- [ ] Verify: `gh pr checks` shows `check` and `browser` green; tick every SPECS.md "Definition of done" box
+- [x] Push `claude/voter-essentials`; open one PR to `main` with a summary, the job list, and open Blockers
+- [x] Verify: `gh pr checks` shows `check` and `browser` green; tick every SPECS.md "Definition of done" box
 
 ## Blockers
 - **Network (partly resolved).** The owner approved a new `ncd-election-hub` environment allowing PNGEC and PacLII hosts. Results now: `pngec.gov.pg` has an **expired TLS certificate** (not bypassed); `results.pngec.gov.pg` returns **502** from upstream; `www.paclii.org` returns a **Cloudflare block page**; `pacliirms.austlii.edu.au` **resets the connection**. Only `results.pngec.picl.co.uk` (the North-West mirror) answers.
@@ -72,6 +72,7 @@ _Claude Code keeps this file updated. Read it first in every session, after SPEC
 - 2026-12-20 M3: `/seats/<id>/` for all five seats (`src/seats.mjs`): kind, areas from places.json with confidence, boundaries (Motu-Koita pending section), key dates, 2022 section (`data-job="seat-2022"`), candidate placeholder with no names, sources. `seats.json` gains `result_2022` (null for Motu-Koita; per-figure nulls until checked) with validator checks and tests. NW filled from its recorded mirror source (retrieved 2026-12-20). Home seat cards and which-seat link to seat pages. Test `seat pages` added. `npm run check`: 45 pass, jobs adds seat-2022. `check:browser`: 14 pages OK. Next: M4.
 - 2026-12-20 M4: official sources still unreachable (see Blockers), so no rule is stated. `data/ballot.json` holds the four rules as `unconfirmed`; the validator requires an official source and text before `confirmed`. `src/ballot.mjs` `formality()` applies only confirmed rules with a `check`; the same function is inlined into the page. `/vote/` (data-job formal-ballot, enrolment) has a pending notice, per-rule "Not yet confirmed", practice-ballot placeholder, enrolment pointer to PNGEC, link to which-seat; print stylesheet gives one A4 page. Home links it. Test `ballot formality` (fixture rules for each check kind, formal and informal). `npm run check`: 52 pass, 9 jobs live. `check:browser`: 15 pages OK; also ran it on a scratch build with fixture confirmed rules (practice ballot OK, axe clean, JS off OK) and clicked through formal/informal cases. Next: M5.
 - 2026-12-20 M5: README path table, data files and commands updated. Copy re-read: NW boundary line now says "It has been reported…" (the only boundary source is a newspaper); dates lede no longer names events as literals. `git diff main -- src/count-lab/index.html tests/engine.test.mjs` is empty. Full DoD run: `npm run check` all areas OK (52 tests, 9 jobs live); `check:browser` 15 pages OK; named tests pass; all `_site` files exist; VEVENT 3 = 3 dates. Next: push, PR, CI.
+- 2026-12-20 PR #5 opened against `main`. CI on `df6c0f4`: `check` success, `browser` success (push and pull_request runs). Definition of done ticked in SPECS.md. Remaining work is owner decisions and sourcing (see Blockers).
 
 ## Decisions
 <!-- Non-obvious choices made during the run, each with a one-line reason. -->
