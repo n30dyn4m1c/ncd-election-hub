@@ -151,5 +151,16 @@
     "retrieved": null,
     "licence": null,
     "official": false
+  },
+  {
+    "id": "count-lab-areas",
+    "publisher": "NCD Election Hub",
+    "title": "Moresby Count Lab: suburb groupings (estimates)",
+    "url": "https://github.com/n30dyn4m1c/ncd-election-hub/blob/main/src/count-lab/index.html",
+    "archive_url": null,
+    "retrieved": "2026-12-20",
+    "licence": null,
+    "official": false,
+    "note": "The count simulator's own suggested groupings of suburbs by seat. Estimates, not an official boundary map."
   }
 ]

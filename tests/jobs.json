@@ -3,7 +3,7 @@
   { "id": "corrections", "audience": "everyone", "job": "See what the site has corrected, and report an error", "status": "live", "page": "about/corrections/" },
   { "id": "lpv-win", "audience": "candidates", "job": "What does it take to win under LPV", "status": "live", "page": "count-lab/" },
 
-  { "id": "which-seat", "audience": "voters", "job": "Which seat am I in", "status": "planned", "subtask": "V2" },
+  { "id": "which-seat", "audience": "voters", "job": "Which seat am I in", "status": "live", "page": "vote/which-seat/" },
   { "id": "who-is-standing", "audience": "voters", "job": "Who is standing in my seat", "status": "planned", "subtask": "V5" },
   { "id": "formal-ballot", "audience": "voters", "job": "How do I mark a formal 1-2-3 ballot", "status": "planned", "subtask": "V3" },
   { "id": "when-where", "audience": "voters", "job": "When and where do I vote", "status": "live", "page": "dates/" },

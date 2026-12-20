@@ -8,7 +8,7 @@ const fresh = () => structuredClone(loadData(DATA));
 const errors = (data) => Object.values(validate(data)).flat();
 
 test("data validation: repository data is clean", () => {
-  assert.deepEqual(validate(fresh()), { sources: [], dates: [], seats: [], funding: [], corrections: [], config: [] });
+  assert.deepEqual(validate(fresh()), { sources: [], dates: [], seats: [], places: [], funding: [], corrections: [], config: [] });
 });
 
 test("data validation: a gazetted date needs an official source", () => {
@@ -79,4 +79,21 @@ test("data validation: previous values and the change date are checked", () => {
   assert.match(errors(d).join("\n"), /previous\.changed_on must be/);
   d.dates[0].previous.changed_on = "2027-01-15";
   assert.deepEqual(errors(d), []);
+});
+
+test("data validation: places need unique ids, real seats, a confidence and a source", () => {
+  const d = fresh();
+  d.places.push({ ...d.places[0] }); // duplicate id
+  d.places.push({ id: "bad", name: "", aliases: "Gerehu", seats: ["xx"], confidence: "certain", source: "nope" });
+  d.places.push({ id: "empty", name: "Nowhere", aliases: [], seats: [], confidence: "derived", source: "count-lab-areas" });
+  const e = validate(d).places.join("\n");
+  for (const re of [/duplicate id/, /missing name/, /aliases must be an array/, /seat "xx" does not resolve/, /confidence must be one of/, /source "nope" does not resolve/, /needs at least one seat/]) assert.match(e, re);
+});
+
+test("data validation: a place is official only with an official source", () => {
+  const d = fresh();
+  d.places[0].confidence = "official"; // its source is the Count Lab's own estimate
+  assert.match(validate(d).places.join("\n"), /needs an official source/);
+  d.places[0].source = "pngec-home";
+  assert.deepEqual(validate(d).places, []);
 });

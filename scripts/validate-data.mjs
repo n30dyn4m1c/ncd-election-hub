@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 export const DATE_STATUSES = ["unconfirmed", "announced", "gazetted", "changed"];
 export const BOUNDARY_STATUSES = ["unchanged", "changed", "pending"];
 export const SEAT_KINDS = ["open", "regional"];
+export const PLACE_CONFIDENCE = ["official", "derived", "unconfirmed"];
 export const FUNDING_KINDS = ["enhanced-profile", "briefing", "sponsorship", "grant", "partnership", "test"];
 
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
@@ -17,7 +18,7 @@ export function loadData(dir) {
   const read = (f) => JSON.parse(readFileSync(join(dir, f), "utf8"));
   return {
     sources: read("sources.json"), dates: read("dates.json"), seats: read("seats.json"),
-    funding: read("funding.json"), corrections: read("corrections.json"), config: read("config.json"),
+    places: read("places.json"), funding: read("funding.json"), corrections: read("corrections.json"), config: read("config.json"),
   };
 }
 
@@ -84,6 +85,25 @@ function checkSeats(seats, byId, err) {
   });
 }
 
+function checkPlaces(places, byId, seatIds, err) {
+  if (!Array.isArray(places)) return err("must be an array");
+  const seen = new Set();
+  places.forEach((p, i) => {
+    const at = `places[${i}]${p && p.id ? ` (${p.id})` : ""}`;
+    if (!p || typeof p.id !== "string" || !p.id) return err(`${at}: missing id`);
+    if (seen.has(p.id)) err(`${at}: duplicate id`);
+    seen.add(p.id);
+    if (typeof p.name !== "string" || !p.name) err(`${at}: missing name`);
+    if (!Array.isArray(p.aliases) || !p.aliases.every((a) => typeof a === "string" && a)) err(`${at}: aliases must be an array of names`);
+    if (!Array.isArray(p.seats) || !p.seats.length) err(`${at}: needs at least one seat`);
+    else for (const id of p.seats) if (!seatIds.has(id)) err(`${at}: seat "${id}" does not resolve`);
+    if (!PLACE_CONFIDENCE.includes(p.confidence)) err(`${at}: confidence must be one of ${PLACE_CONFIDENCE.join(", ")}`);
+    const src = byId.get(p.source);
+    if (!src) err(`${at}: source "${p.source}" does not resolve`);
+    else if (p.confidence === "official" && !src.official) err(`${at}: confidence "official" needs an official source; "${p.source}" is not`);
+  });
+}
+
 function checkFunding(funding, err) {
   if (!Array.isArray(funding)) return err("must be an array");
   const seen = new Set();
@@ -115,12 +135,14 @@ function checkCorrections(corrections, err) {
 
 /** Returns { area: [error, ...] } for each area, in print order. */
 export function validate(data) {
-  const out = { sources: [], dates: [], seats: [], funding: [], corrections: [], config: [] };
+  const out = { sources: [], dates: [], seats: [], places: [], funding: [], corrections: [], config: [] };
   const errFor = (area) => (msg) => out[area].push(msg);
   checkSources(data.sources, errFor("sources"));
   const byId = new Map((Array.isArray(data.sources) ? data.sources : []).filter((s) => s && s.id).map((s) => [s.id, s]));
   checkDates(data.dates, byId, errFor("dates"));
   checkSeats(data.seats, byId, errFor("seats"));
+  const seatIds = new Set((Array.isArray(data.seats) ? data.seats : []).filter((s) => s && s.id).map((s) => s.id));
+  checkPlaces(data.places, byId, seatIds, errFor("places"));
   checkFunding(data.funding, errFor("funding"));
   checkCorrections(data.corrections, errFor("corrections"));
   const c = data.config, cerr = errFor("config");
