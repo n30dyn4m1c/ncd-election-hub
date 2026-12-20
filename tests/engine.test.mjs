@@ -4,6 +4,8 @@
 // Updated 2026-12-20 (owner approved): North-West and North-East 2022 shares
 // (`top`, `tailMass`) were post-elimination running totals; they are now the
 // first-preference shares from the PNGEC results pages. Only nw and ne change.
+// Updated 2026-12-20 (owner approved): NCD Regional's 2022 field was 29; PNGEC's
+// results pages list 30 candidates, each with votes. Only reg changes.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -14,7 +16,7 @@ const GOLDEN = [
   "nw C=27 winner=1 rounds=25 exhausted=254 live=1358",
   "ne C=76 winner=1 rounds=75 exhausted=937 live=690",
   "south C=8 winner=1 rounds=1 exhausted=0 live=1563",
-  "reg C=29 winner=1 rounds=28 exhausted=515 live=1058",
+  "reg C=30 winner=1 rounds=29 exhausted=503 live=1134",
   "mk C=6 winner=1 rounds=5 exhausted=245 live=1370",
 ];
 

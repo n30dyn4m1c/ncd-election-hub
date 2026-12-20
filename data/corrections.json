@@ -30,5 +30,13 @@
     "page_title": "Moresby Count Lab",
     "was": "The Moresby North-West and North-East 2022 notes said the first-preference count covered 93% and 97% of polling teams.",
     "now": "Those percentages were PNGEC's own estimates, which it says run low where ballot boxes were combined; the first-preference totals equal all ballots cast. The notes no longer give a percentage."
+  },
+  {
+    "id": "count-lab-reg-2022-field",
+    "date": "2026-12-20",
+    "page": "count-lab/",
+    "page_title": "Moresby Count Lab",
+    "was": "NCD Regional had 29 candidates in 2022, and the simulator's default Regional field was 29.",
+    "now": "NCD Regional had 30 candidates in 2022, as PNGEC's results pages list, each with votes. The default field is now 30, so simulated Regional results move slightly."
   }
 ]
