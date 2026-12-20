@@ -1,0 +1,65 @@
+# TODO: NCD Election Hub, voter essentials (V1–V4)
+
+_Claude Code keeps this file updated. Read it first in every session, after SPECS.md and AGENTS.md._
+
+## Status
+**Current milestone:** M1
+**Last updated:** 2026-12-20
+**Blockers / questions for the owner:** none
+
+## Milestones
+
+### M0: Set up
+- [x] Create branch `claude/voter-essentials` from `main`; commit SPECS.md and TODO.md; add both to the README path table
+- [x] Run `npm run check` and record the baseline output in the progress log
+- [x] `npm ci` and `npm run check:browser` to confirm the browser suite runs here (install Chromium if needed)
+- [x] Verify: both suites pass on the untouched branch
+
+### M1: Dates page and calendar (V4)
+- [ ] Add a `/dates/` generator (new module, e.g. `src/vote.mjs` or `src/dates-page.mjs`) using `page({...})`; register it in `renderPages()`
+- [ ] Show each date with label, span, status label in plain words, and source link; list changes from `previous` values with dates (empty state: "No changes recorded yet")
+- [ ] Generate `dates/ncd-2027.ics` (RFC 5545, CRLF, stable UIDs, all-day events; end date exclusive per spec) and link it from the page
+- [ ] Add `data-job="whats-changed"` and `data-job="when-where"`; the "where" part links to PNGEC and says polling places are not listed yet
+- [ ] Link `/dates/` from home
+- [ ] Tests named `ics` (VEVENT count, CRLF, DTSTART/DTEND for a ranged and a single date) and a page-render test asserting each date appears
+- [ ] Update `tests/jobs.json` (`whats-changed`, `when-where` → live, page `dates/`)
+- [ ] Verify: `npm run check`, `npm run check:browser`
+
+### M2: Places data and which-seat page (V2)
+- [ ] Define `data/places.json` schema; add validator checks (ids unique, seats resolve, confidence enum, `official` only with an official source, aliases array) and `tests/validate.test.mjs` cases including a must-fail fixture
+- [ ] Populate from Count Lab `AREAS` (read-only; do not edit the engine). Confidence `derived`, sourced to a new `sources.json` entry describing the Count Lab groupings, or better if an official/boundary source is found and recorded
+- [ ] Generate `/vote/which-seat/`: list grouped by seat, works without JS; small type-ahead filter as enhancement; each place shows its confidence in plain words
+- [ ] `data-job="which-seat"`, link from home
+- [ ] Test named `place lookup`: every Count Lab area name is present in `places.json`, and the page renders every place
+- [ ] Verify: `npm run check` prints `places: OK`; `npm run check:browser`
+
+### M3: Seat pages (V1)
+- [ ] Check each PNGEC 2022 result link in `sources.json`; where reachable, record a minimal verified 2022 summary in `data/seats.json` (new fields, validator + tests updated) with `retrieved` dates on the sources. Where not reachable or not clear, leave `null` and log it under Blockers
+- [ ] Generate `/seats/<id>/` for all five seats: kind, areas from `places.json`, key dates, 2022 summary or "not yet captured", candidate placeholder (no names), sources; honest pending section for Motu-Koita
+- [ ] Make home seat cards (`{{@seats}}`) link to the seat pages
+- [ ] `data-job="seat-2022"` on the 2022 section; update `tests/jobs.json`
+- [ ] Test named `seat pages`: five pages render, each shows its seat name and sources, Motu-Koita shows the pending note
+- [ ] Verify: `npm run check`, `npm run check:browser`
+
+### M4: How to vote and practice ballot (V3)
+- [ ] Find and record official sources for formality rules and for checking enrolment (Organic Law, PNGEC). Add to `sources.json` with retrieval dates. If not confirmable, mark the rule unconfirmed on the page and log under Blockers
+- [ ] Put the rules in data (e.g. `data/ballot.json` or within a page module) so they are not literals and a Tok Pisin version can reuse the structure
+- [ ] Generate `/vote/`: how to mark 1-2-3, formal vs informal, how to check enrolment; print stylesheet for a one-page printout
+- [ ] Practice ballot as a progressive enhancement (inline script, no network, no storage), reporting formal or informal and why, using a pure function that mirrors the sourced rules
+- [ ] `data-job="formal-ballot"` and `data-job="enrolment"`; link `/vote/` from home; link which-seat from `/vote/`
+- [ ] Test named `ballot formality` covering each sourced rule, with formal and informal cases
+- [ ] Verify: `npm run check`, `npm run check:browser` (JS off: page readable, ballot section explains itself)
+
+### M5: Finish and PR
+- [ ] Update `README.md` path table and commands for new pages and data files
+- [ ] Re-read all new copy against AGENTS.md "Writing and copy"; check no fact is a literal in a template
+- [ ] Confirm engine untouched: `git diff main -- src/count-lab/index.html`
+- [ ] Push `claude/voter-essentials`; open one PR to `main` with a summary, the job list, and open Blockers
+- [ ] Verify: `gh pr checks` shows `check` and `browser` green; tick every SPECS.md "Definition of done" box
+
+## Progress log
+<!-- Append one short entry per work block: what was done, what was verified, what's next. Newest at the bottom. -->
+- 2026-12-20 M0: branch made from `main`; SPECS/TODO committed. Baseline `npm run check`: 29 tests pass; validator areas OK; build 8 files; site areas pages/footer/links/hosts/budget OK; `jobs: funding, corrections, lpv-win OK (17 planned)`. `npm ci && npm run check:browser`: all 7 pages OK (Chromium preinstalled). Sandbox network blocks pngec.gov.pg, results.pngec.gov.pg, paclii.org, thenational.com.pg; source checks go through the web-fetch route instead. Next: M1.
+
+## Decisions
+<!-- Non-obvious choices made during the run, each with a one-line reason. -->
