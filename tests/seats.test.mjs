@@ -41,8 +41,8 @@ test("seat pages: 2022 figures appear only once recorded, with their stage", () 
   assert.match(html, /Candidates: <b>27<\/b>/);
   assert.match(html, /unofficial copy/);
   assert.doesNotMatch(html, /winner/i);
-  // A leader's first-preference figure is shown only where the source shows the count concluded on first preferences.
-  assert.doesNotMatch(html, /First preferences for the leading candidate/);
+  assert.match(html, /First preferences for the leading candidate: <b>16,106<\/b>/);
+  assert.match(seatHtml(d.seats.find((s) => s.id === "ne"), d), /First preferences for the leading candidate: <b>10,391<\/b>/);
   const south = seatHtml(d.seats.find((s) => s.id === "south"), d);
   assert.match(south, /First preferences for the leading candidate: <b>28,111<\/b>/);
   assert.match(south, /Ballots cast: <b>50,658<\/b>/);

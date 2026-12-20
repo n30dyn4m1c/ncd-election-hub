@@ -22,5 +22,13 @@
     "page_title": "Moresby Count Lab",
     "was": "The simulator built Moresby North-West and North-East rivals from each candidate's share after rounds of preferences (for example 26.70% and 18.29% for the top two in North-West, 10.58% and 10.24% in North-East), and its \"2022 #1-vote leader\" figure used those shares.",
     "now": "It now uses each candidate's share of first preferences (26.62% and 18.25% in North-West, 10.43% and 10.11% in North-East), so simulated results and the \"2022 #1-vote leader\" figure for these two seats move slightly."
+  },
+  {
+    "id": "count-lab-2022-count-coverage",
+    "date": "2026-12-20",
+    "page": "count-lab/",
+    "page_title": "Moresby Count Lab",
+    "was": "The Moresby North-West and North-East 2022 notes said the first-preference count covered 93% and 97% of polling teams.",
+    "now": "Those percentages were PNGEC's own estimates, which it says run low where ballot boxes were combined; the first-preference totals equal all ballots cast. The notes no longer give a percentage."
   }
 ]
