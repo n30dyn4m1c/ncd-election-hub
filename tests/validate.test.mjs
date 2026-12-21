@@ -118,7 +118,7 @@ test("data validation: 2022 figures need a stage, a date and a retrieved source"
 
 test("data validation: a ballot rule is confirmed only with an official source and its text", () => {
   const d = fresh();
-  const r = d.ballot[0];
+  const r = d.ballot.find((x) => x.status === "unconfirmed");
   r.status = "confirmed"; // no source, no text
   let e = validate(d).ballot.join("\n");
   assert.match(e, /source "null" does not resolve/);
@@ -135,8 +135,9 @@ test("data validation: a ballot rule is confirmed only with an official source a
 
 test("data validation: an unconfirmed ballot rule carries no wording, source or check", () => {
   const d = fresh();
-  d.ballot[1].text = "Written from memory.";
-  d.ballot[1].check = { kind: "guess" };
+  const r = d.ballot.find((x) => x.status === "unconfirmed");
+  r.text = "Written from memory.";
+  r.check = { kind: "guess" };
   d.ballot.push({ ...d.ballot[0] });
   const e = validate(d).ballot.join("\n");
   for (const re of [/must leave text null/, /must leave check null/, /check kind must be one of/, /duplicate id/]) assert.match(e, re);

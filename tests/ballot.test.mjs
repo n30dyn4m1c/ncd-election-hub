@@ -73,3 +73,16 @@ test("ballot formality: confirmed rules show their text and source, and switch o
   assert.match(html, /var formality=function formality/);
   assert.doesNotMatch(html, /Rules not yet confirmed/);
 });
+
+test("ballot formality: confirmed rules in data appear on the page with their official source", () => {
+  const d = data();
+  const html = renderPages().get("vote/index.html");
+  for (const r of d.ballot.filter((x) => x.status === "confirmed")) {
+    const s = d.sources.find((x) => x.id === r.source);
+    assert.ok(s.official, r.id);
+    assert.ok(html.includes(`<p>${r.text}</p>`), `${r.id} text`);
+    assert.ok(html.includes(`<a href="${s.url}">${s.title}</a>${r.section ? `, ${r.section}` : ""}.`), `${r.id} source`);
+  }
+  // No confirmed rule says what makes a ballot informal, so the practice ballot stays off.
+  if (!d.ballot.some((r) => r.status === "confirmed" && r.check)) assert.doesNotMatch(html, /id="practice"/);
+});
