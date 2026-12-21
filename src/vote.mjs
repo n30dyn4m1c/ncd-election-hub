@@ -22,6 +22,7 @@ const COPY = {
       h1: "How to vote",
       lede: (regional) => `How to mark your ballot under 1-2-3 voting (limited preferential voting), what makes a ballot informal, and how to check you are enrolled. ${esc(regional)}`,
       pendingH: "Rules not yet confirmed",
+      pendingSomeH: "Some rules are not yet confirmed",
       pending: (href, title) => `This site only publishes election rules it has checked against the Organic Law on National and Local-level Government Elections or material from the PNG Electoral Commission. Rules it has not yet checked say "Not yet confirmed" below. Until they are confirmed, follow the instructions on your ballot paper and from polling officials, and see the <a href="${href}">${title}</a>.`,
       markingH: "Marking your ballot",
       ruleTitle: {
@@ -192,7 +193,7 @@ export function howToVoteHtml(data, lang = "en") {
     lede: t.lede(regional ? regional.blurb : ""),
     body: `
 ${anyPending ? `  <div class="empty pending">
-  <p><b>${t.pendingH}.</b> ${t.pending(esc(pngec.url), esc(pngec.title))}</p>
+  <p><b>${data.ballot.some((r) => r.status === "confirmed") ? t.pendingSomeH : t.pendingH}.</b> ${t.pending(esc(pngec.url), esc(pngec.title))}</p>
   </div>
 ` : ""}
   <section data-job="formal-ballot">
