@@ -17,8 +17,8 @@ Every commit leaves `npm run check` green, so remove a feature together with its
 ### M1: Make data-only edits possible (scope 1)
 - [x] `tests/build.test.mjs`, `tests/dates.test.mjs`: no expected live dates; use fixtures or values computed from the data
 - [x] `tests/seats.test.mjs`, `tests/validate.test.mjs`: 2022 figures, stages, boundary status and ballot statuses come from fixtures
-- [ ] `tests/places.test.mjs`: drop the Count Lab `AREAS` test; use a fixture for the shared-name test
-- [ ] Verify: the scratch-copy edits (a), (b), (c) and (e) in SPECS.md pass
+- [x] `tests/places.test.mjs`: drop the Count Lab `AREAS` test; use a fixture for the shared-name test
+- [x] Verify: the scratch-copy edits (a), (b), (c) and (e) in SPECS.md pass
 
 ### M2: Remove features (scope 2–5)
 - [ ] Ballot checker out; four sourced bullets on `/vote/`; enrolment rules render without a title; `/vote/` lede, meta description and home card no longer promise what makes a ballot informal
@@ -51,6 +51,7 @@ Every commit leaves `npm run check` green, so remove a feature together with its
 ## Progress log
 <!-- Append one short entry per work block: what was done, what was verified, what's next. Newest at the bottom. -->
 - 2026-12-24 M0: branch `claude/dazzling-franklin-27rez9`, fast-forwarded onto the unmerged spec commit from PR 11 so either can merge first. Baseline `npm run check`: 54 tests pass, 17 files built, 0.87 s, every area OK.
+- 2026-12-24 M1: tests no longer pin live data. Scratch-copy edits (a) polling moved, (b) final Regional result plus new North-West figures, (c) suburb entries split and (e) Motu-Koita changed each leave `npm run check` green with only `data/` edited. 56 tests.
 
 ## Decisions
 <!-- Non-obvious choices made during the run, each with a one-line reason. -->
