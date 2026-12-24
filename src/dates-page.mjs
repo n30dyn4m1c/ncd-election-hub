@@ -2,7 +2,7 @@
 // Page copy is held in COPY by language so a Tok Pisin version can reuse the
 // structure later; only English is published.
 import { page, esc } from "./layout.mjs";
-import { formatSpan, formatDate, STATUS_TEXT } from "./dates.mjs";
+import { formatSpan, formatDate, statusInline, STATUS_TEXT } from "./dates.mjs";
 
 const COPY = {
   en: {
@@ -19,12 +19,10 @@ const COPY = {
     changesNoneMore: "When an official date moves, the old and new dates will be listed here with the date of the change.",
     changeLine: (label, was, now, on) => `<b>${label}</b>: was ${was}, now ${now}. ${on ? `Changed ${on}.` : "Date of the change not recorded."}`,
     whenWhereH: "When and where do I vote",
-    when: (span, status) => `Polling in the NCD is listed for <b>${span}</b> (${status.toLowerCase()}).`,
+    when: (span, status) => `Polling in the NCD is listed for <b>${span}</b> (${status}).`,
     where: (href, title) => `This site does not list polling places yet. For where to vote, check with the PNG Electoral Commission: <a href="${href}">${title}</a>.`,
   },
 };
-
-const statusShort = (s) => STATUS_TEXT[s].split(":")[0];
 
 /** The dates page HTML. */
 export function datesHtml(data, lang = "en") {
@@ -55,7 +53,7 @@ ${items}
   </ul>
 
   <h2>${t.whenWhereH}</h2>
-${polling ? `  <p>${t.when(formatSpan(polling), statusShort(polling.status))}</p>\n` : ""}  <p>${t.where(esc(pngec.url), esc(pngec.title))}</p>
+${polling ? `  <p>${t.when(formatSpan(polling), statusInline(polling.status))}</p>\n` : ""}  <p>${t.where(esc(pngec.url), esc(pngec.title))}</p>
 
   <h2>${t.changesH}</h2>
 ${changeBody}`,

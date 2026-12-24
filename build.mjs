@@ -6,7 +6,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadData } from "./scripts/validate-data.mjs";
 import { INDEPENDENCE, footer, esc } from "./src/layout.mjs";
-import { formatDate, formatSpan } from "./src/dates.mjs";
+import { formatDate, formatSpan, statusShort } from "./src/dates.mjs";
 import { aboutHtml } from "./src/about.mjs";
 import { datesPages } from "./src/dates-page.mjs";
 import { votePages } from "./src/vote.mjs";
@@ -17,8 +17,8 @@ const ROOT = dirname(fileURLToPath(import.meta.url));
 export { INDEPENDENCE } from "./src/layout.mjs";
 export { formatDate, formatSpan } from "./src/dates.mjs";
 
-const dateSpans = (dates, opts, indent) =>
-  dates.map((d) => `${indent}<span>${esc(d.label)}<b>${formatSpan(d, opts)}</b></span>`).join("\n");
+const dateSpans = (dates, opts, indent, status = () => "") =>
+  dates.map((d) => `${indent}<span>${esc(d.label)}<b>${formatSpan(d, opts)}</b>${status(d)}</span>`).join("\n");
 
 const seatCard = (s) => {
   const tag = s.boundary_status === "pending" ? '<span class="tag">Boundaries pending</span>' : "";
@@ -36,7 +36,7 @@ export function fill(template, data, file, path = "index.html") {
       case "footer":
         return footer(path);
       case "dates":
-        if (arg === undefined) return dateSpans(data.dates, { withYear: true }, "    ");
+        if (arg === undefined) return dateSpans(data.dates, { withYear: true }, "    ", (d) => statusShort(d.status));
         if (arg === "short") return dateSpans(data.dates, { withYear: false }, "      ");
         break;
       case "seats":

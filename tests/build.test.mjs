@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { renderPages, fill, formatSpan, formatDate } from "../build.mjs";
 import { loadData } from "../scripts/validate-data.mjs";
+import { statusShort } from "../src/dates.mjs";
 import { esc } from "../src/layout.mjs";
 import { fixture } from "./fixture.mjs";
 
@@ -26,8 +27,9 @@ test("build: unknown tokens fail the build", () => {
 
 test("build: date and seat tokens are filled from the data", () => {
   const d = fixture();
+  d.dates[1].status = "announced";
   d.seats[2].boundary_status = "pending";
-  assert.match(fill("{{@dates}}", d, "t.html"), /<span>Nominations<b>3 Mar – 10 Apr 2031<\/b><\/span>\n *<span>Polling<b>5 May – 16 May 2031<\/b><\/span>\n *<span>Writs return<b>20 Jun 2031<\/b><\/span>/);
+  assert.match(fill("{{@dates}}", d, "t.html"), /<span>Nominations<b>3 Mar – 10 Apr 2031<\/b>Unconfirmed<\/span>\n *<span>Polling<b>5 May – 16 May 2031<\/b>Announced by PNGEC<\/span>\n *<span>Writs return<b>20 Jun 2031<\/b>Unconfirmed<\/span>/);
   assert.match(fill("{{@dates:short}}", d, "t.html"), /<span>Polling<b>5 May – 16 May<\/b><\/span>/);
   assert.equal(fill("{{@date:nominations.end}} {{@date:polling.start:daymonth}}", d, "t.html"), "10 Apr 2031 5 May");
   const seats = fill("{{@seats}}", d, "t.html");
@@ -41,7 +43,7 @@ test("build: home and Count Lab show the dates and seats in data/", () => {
   const lab = pages.get("count-lab/index.html");
   for (const html of [home, lab]) assert.doesNotMatch(html, /\{\{@/);
   for (const d of data.dates) {
-    assert.ok(home.includes(`<span>${esc(d.label)}<b>${formatSpan(d)}</b></span>`), d.id);
+    assert.ok(home.includes(`<span>${esc(d.label)}<b>${formatSpan(d)}</b>${statusShort(d.status)}</span>`), d.id);
     assert.ok(lab.includes(`<span>${esc(d.label)}<b>${formatSpan(d, { withYear: false })}</b></span>`), d.id);
   }
   const at = (id) => data.dates.find((d) => d.id === id);

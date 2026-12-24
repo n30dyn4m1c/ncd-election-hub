@@ -48,13 +48,22 @@ test("seat pages: 2022 figures appear only once recorded, with their stage", () 
   assert.match(html, /Ballots cast: <b>12,345<\/b>/);
   assert.match(html, /Informal ballots: <b>4\.56%<\/b>/);
   assert.match(html, /Candidates: <b>9<\/b>/);
-  assert.match(html, /unofficial copy/);
+  assert.match(html, /Title news<\/a>\. Publisher: Publisher news, not official\./);
   assert.doesNotMatch(html, /First preferences|Not yet captured|winner/i);
   Object.assign(east.result_2022, { source: "official", stage: "final", leader_first_prefs: 6789 });
   html = seatHtml(east, d);
   assert.match(html, /<b>Final result<\/b>/);
   assert.match(html, /First preferences for the leading candidate: <b>6,789<\/b>/);
-  assert.doesNotMatch(html, /Preliminary|unofficial copy/);
+  assert.doesNotMatch(html, /Preliminary/);
+  assert.match(html, /Title official<\/a>\. Publisher: Publisher official\./);
+});
+
+test("seat pages: date labels keep their capitals mid-sentence", () => {
+  const d = fixture();
+  for (const x of d.dates) x.status = "announced";
+  const html = seatHtml(d.seats[1], d);
+  assert.match(html, /<b>Polling<\/b>: 5 May – 16 May 2031 \(announced by PNGEC\)/);
+  assert.match(html, /Nominations are due 3 Mar – 10 Apr 2031 \(announced by PNGEC\)/);
 });
 
 test("seat pages: areas come from the places data with their confidence", () => {

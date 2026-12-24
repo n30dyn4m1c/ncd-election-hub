@@ -32,7 +32,7 @@ test("dates page: each status has its own label", () => {
   const html = datesHtml(d);
   assert.equal(html.match(/Status: Unconfirmed: reported/g).length, 2);
   assert.equal(html.match(/Status: Announced by PNGEC\./g).length, 1);
-  assert.match(html, /Polling in the NCD is listed for <b>5 May – 16 May 2031<\/b> \(announced by pngec\)/i);
+  assert.match(html, /Polling in the NCD is listed for <b>5 May – 16 May 2031<\/b> \(announced by PNGEC\)/);
 });
 
 test("dates page: changes are listed from previous values, with their date", () => {
