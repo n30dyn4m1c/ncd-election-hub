@@ -20,7 +20,7 @@ There is no linter, formatter or typecheck. Match the surrounding style: ES modu
 
 - **Node built-ins only** in `build.mjs`, `src/` and `scripts/` (except `check-browser.mjs`). Never add runtime dependencies; `playwright` and `axe-core` are dev-only and pinned exactly.
 - **No third-party resources.** Pages may not load scripts, styles, fonts, images or frames from any other host (`RESOURCE_HOSTS = []` in `scripts/check-site.mjs`). Plain `<a href>` links to sources are fine. No CDNs, Google Fonts, analytics or embeds.
-- **Every page** needs `lang`, a `<title>`, a meta description, exactly one `<h1>`, and a `<footer>` containing `footer(path)` from `src/layout.mjs` (independence statement, pngec.gov.pg link, `/about/` link, contact email once set). `check-site` fails otherwise.
+- **Every page** needs `lang`, a `<title>`, a meta description, exactly one `<h1>`, and a `<footer>` containing `footer(path)` from `src/layout.mjs` (independence statement, pngec.gov.pg link, `/about/` link, contact email). `check-site` fails otherwise.
 - **Content pages must work without JavaScript** (h1 visible, no sideways scroll at 360 px). Only paths under `count-lab/` or `tools/` are "tools", exempt from no-JS and given the larger gzip budget (150 KB vs 30 KB). That prefix list is duplicated in `check-site.mjs` and `check-browser.mjs`; change both together.
 - **Never put facts as literals in templates.** Dates, seats and sources live in `data/` and reach pages through `{{@token}}` or generated HTML. If a fact appears on two pages, it belongs in `data/`.
 - **Never invent or upgrade facts.** A date may leave `"status": "unconfirmed"` only if its source has `"official": true` (PNGEC, National Gazette, government). Newspapers are never official. A `changed` date must record `previous.start`. Do not fabricate URLs, retrieval dates or figures; leave `null` and say so.
@@ -38,7 +38,7 @@ There is no linter, formatter or typecheck. Match the surrounding style: ES modu
 - Light and dark follow the device through `prefers-color-scheme`, with no JavaScript. Every page needs both light and dark colours that pass axe contrast (light `--muted` was darkened to `#606C66` for this). Dark-mode variables are duplicated in `site.css` and Count Lab's inline `<style>`.
 - Count Lab is hibernated: still built at `/count-lab/` so old links work, and still covered by the golden test, but no other page links to it (a test checks this). It saves user state in `localStorage` key `mcl3` (`{v:3, state}`). If you change the state shape, migrate or bump the key so saved plans don't break.
 - `data/` areas: `sources`, `dates`, `seats`, `places`, `ballot`. Schemas and enums are in `scripts/validate-data.mjs`; update the validator and `tests/validate.test.mjs` when you add a field or kind. All source URLs must be `https`.
-- `CONTACT_EMAIL` in `src/layout.mjs` is `null` until the owner supplies an address. Never set a made-up or placeholder one. Once set, it shows in every footer and on `/about/`; until then `/about/` points to GitHub issues.
+- `CONTACT_EMAIL` in `src/layout.mjs` is the owner's address, shown in every footer and on `/about/`. Change it only when the owner asks, and never to a made-up or placeholder one. If it is `null`, the footer leaves it out and `/about/` points to GitHub issues.
 - Tests must never expect a particular live date, figure, status or suburb, or a data edit will block publishing. Tests about rendering or validation start from `tests/fixture.mjs`; tests over the real data loop over whatever is there.
 
 ## Data phase

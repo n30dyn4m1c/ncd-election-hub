@@ -49,8 +49,8 @@ python3 -m http.server -d _site 8765   # preview at http://localhost:8765/
 ```
 
 To record a correction, add a dated bullet at the top of `CORRECTIONS` in
-`src/about.mjs`. To publish a contact address, set `CONTACT_EMAIL` in
-`src/layout.mjs`; it then shows in every footer and on `/about/`.
+`src/about.mjs`. To change the contact address, edit `CONTACT_EMAIL` in
+`src/layout.mjs`; it shows in every footer and on `/about/`.
 
 To change a date, edit `data/dates.json` and rebuild. A date can only move off
 `unconfirmed` if its source is marked `"official": true`. When an official date
