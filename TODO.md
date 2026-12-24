@@ -40,9 +40,9 @@ Every commit leaves `npm run check` green, so remove a feature together with its
 - [x] Verify: `npm run check`
 
 ### M5: Docs, full check, pull request (scope 12)
-- [ ] `AGENTS.md`: remove outdated rules, add the "Data phase" section
-- [ ] `README.md`: path table, commands, how-to notes, deploying section
-- [ ] Remove CSS that only served deleted features
+- [x] `AGENTS.md`: remove outdated rules, add the "Data phase" section
+- [x] `README.md`: path table, commands, how-to notes, deploying section
+- [x] Remove CSS that only served deleted features
 - [ ] Full check: every SPECS.md "Definition of done" item up to the pull request
 - [ ] Push and open a draft pull request with the file list, assumptions, corrections wording and open questions
 - [ ] Verify: CI shows `check` passed and `browser` skipped
@@ -56,6 +56,7 @@ Every commit leaves `npm run check` green, so remove a feature together with its
 - 2026-12-24 M2 done: calendar file, theme switch and audience jobs removed. `npm run check` green; `git diff origin/main -- tests/engine.test.mjs` empty; Count Lab lost one line. `check:browser` after the theme change: 15 pages OK, and breaking a dark colour in a scratch copy makes it fail.
 - 2026-12-24 M3: one `/about/` page; `CONTACT_EMAIL = null` in `src/layout.mjs`; funding, corrections and config data files gone. `npm run check` green (46 tests, 12 files); `_site/about/` holds one file; a scratch copy with `CONTACT_EMAIL` set also passes.
 - 2026-12-24 M4: home has no Tools section; no page links to Count Lab; `deploy` needs only `check` and `browser` runs only on `workflow_dispatch` (parsed the YAML; CI run still to be seen). `npm run check` green, 47 tests.
+- 2026-12-24 M5: AGENTS.md and README.md updated, "Data phase" section added. A script comparing `site.css` classes with the built pages found none unused; the dead-reference search finds nothing.
 
 ## Decisions
 <!-- Non-obvious choices made during the run, each with a one-line reason. -->
