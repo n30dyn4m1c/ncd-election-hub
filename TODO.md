@@ -35,7 +35,7 @@ Every commit leaves `npm run check` green, so remove a feature together with its
 - [x] Verify: `npm run check`; `_site/about/` holds one file
 
 ### M4: Hibernate and CI (scope 9–10)
-- [ ] Home: remove the Tools section and rewrite the intro; no page links to Count Lab
+- [x] Home: remove the Tools section and rewrite the intro; no page links to Count Lab
 - [ ] `pages.yml`: `deploy` needs only `check`; `browser` runs only on `workflow_dispatch`
 - [ ] Verify: `npm run check`
 
@@ -68,3 +68,5 @@ Every commit leaves `npm run check` green, so remove a feature together with its
 - The three M3 tasks went in as one commit: the page, footer and data files depend on each other, so splitting them would break `npm run check` in between.
 - All five corrections share one date, so "newest first" follows the order they were recorded. The bullets for North-West and North-East leave out the 93% and 97% figures, because a later correction withdrew them.
 - The table CSS went with the trust pages, which were its only users.
+- Count Lab keeps its one `data-job` attribute: scope 5 says to delete them all, but the definition of done allows only the theme line to change in that file.
+- The which-seat page still cites Count Lab's source file on GitHub as the source of its suburb groupings. That is a citation from `data/sources.json`, which this run may not change, not a link to the published page.

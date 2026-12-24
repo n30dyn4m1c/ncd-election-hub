@@ -48,3 +48,9 @@ test("build: home and Count Lab show the dates and seats in data/", () => {
   assert.ok(lab.includes(`close of nominations (${formatDate(at("nominations").end)}) to polling (${formatDate(at("polling").start, "daymonth")})`));
   for (const s of data.seats) assert.ok(home.includes(`<h3>${esc(s.name)}</h3>`), s.name);
 });
+
+test("build: Count Lab is still published, but no other page links to it", () => {
+  const pages = renderPages();
+  assert.ok(pages.has("count-lab/index.html"));
+  for (const [path, html] of pages) if (!path.startsWith("count-lab/")) assert.doesNotMatch(html, /href="(?!https:)[^"]*count-lab/, path);
+});
