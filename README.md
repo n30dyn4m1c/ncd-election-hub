@@ -27,8 +27,6 @@ fact such as a polling date is written once and used everywhere.
 | `scripts/check-site.mjs` | Checks the built pages: `lang`, title, description, one `h1`, independence footer, internal links, no third-party resources, gzip budgets |
 | `scripts/check-browser.mjs` | Loads each page in Chromium at 360 px, with and without JavaScript, and runs axe-core in light and dark |
 | `tests/` | `node:test` suites, including the Count Lab engine golden baseline. `tests/fixture.mjs` is invented data for tests, so editing `data/` never breaks them |
-| `SPECS.md` | Spec for the current run: goal, scope, constraints, definition of done |
-| `TODO.md` | Task list and progress log for the current run, kept up to date by the agent |
 
 Pages use `{{@token}}` placeholders that the build fills from `data/`, for
 example `{{@dates}}`, `{{@seats}}`, `{{@date:nominations.end}}` and
