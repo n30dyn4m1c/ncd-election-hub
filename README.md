@@ -3,6 +3,13 @@
 Independent voter information for the five National Capital District seats in
 Papua New Guinea's 2027 general election.
 
+**Live site: <https://n30dyn4m1c.github.io/ncd-election-hub/>**
+
+Voters can check how to mark a 1-2-3 ballot, which seat their suburb or village
+is in, the key election dates and how sure each one is, and a page for each
+seat. The site is not the PNG Electoral Commission, and it is not run by any
+party or candidate.
+
 The published site is plain static HTML with no runtime dependencies. A small
 build (Node 22 built-ins only) fills the pages from sourced data files, so a
 fact such as a polling date is written once and used everywhere.
