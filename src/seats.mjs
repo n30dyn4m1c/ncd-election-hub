@@ -1,4 +1,4 @@
-// V1: one page per seat under /seats/<id>/, built from data/. Page copy is held
+// One page per seat under /seats/<id>/, built from data/. Page copy is held
 // in COPY by language so a Tok Pisin version can reuse the structure later;
 // only English is published.
 import { page, esc } from "./layout.mjs";
@@ -22,7 +22,7 @@ const COPY = {
       pending: "This is a new seat for 2027 and its boundaries have not been published yet, so it is not yet known exactly which suburbs and villages are in it. Every place listed above is marked as not confirmed for that reason. This page will be updated when the PNG Electoral Commission publishes the boundaries.",
     },
     datesH: "Key dates",
-    datesMore: "All dates, what has changed, and a calendar file",
+    datesMore: "All dates, and what has changed",
     resultH: "The 2022 result",
     resultNew: "This is a new seat, so it has no 2022 result.",
     resultNone: (link) => `Not yet captured. This site has not yet recorded checked 2022 figures for this seat. They are published at ${link}.`,

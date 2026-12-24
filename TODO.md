@@ -23,7 +23,7 @@ Every commit leaves `npm run check` green, so remove a feature together with its
 ### M2: Remove features (scope 2–5)
 - [x] Ballot checker out; four sourced bullets on `/vote/`; enrolment rules render without a title; `/vote/` lede, meta description and home card no longer promise what makes a ballot informal
 - [x] Verify: scratch-copy edit (d) passes and shows no raw id
-- [ ] Calendar file out, with its copy on the dates page, seat pages and home
+- [x] Calendar file out, with its copy on the dates page, seat pages and home
 - [ ] Theme switch out, including the token in `src/home.html` and Count Lab; `check-browser.mjs` tests dark by emulation instead (scope 11)
 - [ ] Audience jobs out: `tests/jobs.json`, `data-job`, and the jobs code in `check-site.mjs`
 - [ ] Verify: `npm run check`; engine golden test unchanged
