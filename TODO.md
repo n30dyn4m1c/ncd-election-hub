@@ -3,7 +3,7 @@
 _Claude Code keeps this file updated. Read it first in every session, after SPECS.md and AGENTS.md._
 
 ## Status
-**Current milestone:** M4
+**Current milestone:** M5
 **Last updated:** 2026-12-24 (in progress)
 **Blockers / questions for the owner:**
 - Contact email address. Build with `CONTACT_EMAIL = null`; the pull request stays a draft until the owner supplies it.
@@ -36,8 +36,8 @@ Every commit leaves `npm run check` green, so remove a feature together with its
 
 ### M4: Hibernate and CI (scope 9–10)
 - [x] Home: remove the Tools section and rewrite the intro; no page links to Count Lab
-- [ ] `pages.yml`: `deploy` needs only `check`; `browser` runs only on `workflow_dispatch`
-- [ ] Verify: `npm run check`
+- [x] `pages.yml`: `deploy` needs only `check`; `browser` runs only on `workflow_dispatch`
+- [x] Verify: `npm run check`
 
 ### M5: Docs, full check, pull request (scope 12)
 - [ ] `AGENTS.md`: remove outdated rules, add the "Data phase" section
@@ -55,6 +55,7 @@ Every commit leaves `npm run check` green, so remove a feature together with its
 - 2026-12-24 M2: ballot checker removed; `/vote/` shows four marking bullets with one source line. Scratch-copy edit (d) passes with no raw id, and so do (a)–(e) applied together.
 - 2026-12-24 M2 done: calendar file, theme switch and audience jobs removed. `npm run check` green; `git diff origin/main -- tests/engine.test.mjs` empty; Count Lab lost one line. `check:browser` after the theme change: 15 pages OK, and breaking a dark colour in a scratch copy makes it fail.
 - 2026-12-24 M3: one `/about/` page; `CONTACT_EMAIL = null` in `src/layout.mjs`; funding, corrections and config data files gone. `npm run check` green (46 tests, 12 files); `_site/about/` holds one file; a scratch copy with `CONTACT_EMAIL` set also passes.
+- 2026-12-24 M4: home has no Tools section; no page links to Count Lab; `deploy` needs only `check` and `browser` runs only on `workflow_dispatch` (parsed the YAML; CI run still to be seen). `npm run check` green, 47 tests.
 
 ## Decisions
 <!-- Non-obvious choices made during the run, each with a one-line reason. -->
