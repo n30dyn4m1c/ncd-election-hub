@@ -16,7 +16,7 @@ Every commit leaves `npm run check` green, so remove a feature together with its
 
 ### M1: Make data-only edits possible (scope 1)
 - [x] `tests/build.test.mjs`, `tests/dates.test.mjs`: no expected live dates; use fixtures or values computed from the data
-- [ ] `tests/seats.test.mjs`, `tests/validate.test.mjs`: 2022 figures, stages, boundary status and ballot statuses come from fixtures
+- [x] `tests/seats.test.mjs`, `tests/validate.test.mjs`: 2022 figures, stages, boundary status and ballot statuses come from fixtures
 - [ ] `tests/places.test.mjs`: drop the Count Lab `AREAS` test; use a fixture for the shared-name test
 - [ ] Verify: the scratch-copy edits (a), (b), (c) and (e) in SPECS.md pass
 
