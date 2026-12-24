@@ -132,18 +132,15 @@ test("data validation: a ballot rule is confirmed only with an official source a
   r.text = "Some rule.";
   assert.match(validate(d).ballot.join("\n"), /needs an official source/);
   r.source = "pngec-home";
-  r.check = { kind: "min-preferences", n: 0 };
-  assert.match(validate(d).ballot.join("\n"), /whole number n/);
-  r.check = { kind: "min-preferences", n: 3 };
   assert.deepEqual(validate(d).ballot, []);
 });
 
-test("data validation: an unconfirmed ballot rule carries no wording, source or check", () => {
+test("data validation: an unconfirmed ballot rule carries no wording or source", () => {
   const d = fixture();
   const r = d.ballot.find((x) => x.status === "unconfirmed");
   r.text = "Written from memory.";
-  r.check = { kind: "guess" };
+  r.source = "official";
   d.ballot.push({ ...d.ballot[0] });
   const e = validate(d).ballot.join("\n");
-  for (const re of [/must leave text null/, /must leave check null/, /check kind must be one of/, /duplicate id/]) assert.match(e, re);
+  for (const re of [/must leave text null/, /must leave source null/, /duplicate id/]) assert.match(e, re);
 });

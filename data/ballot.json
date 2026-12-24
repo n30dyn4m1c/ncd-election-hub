@@ -1,6 +1,8 @@
 [
-  { "id": "how-to-mark", "group": "marking", "status": "confirmed", "text": "Write a number 1 in the box beside the candidate who is your first choice, a number 2 beside your second choice, and a number 3 beside your third choice. Do not put any other mark on the ballot paper.", "source": "pngec-lpv-poster-2005", "section": "page 1", "check": null },
-  { "id": "how-many-preferences", "group": "marking", "status": "confirmed", "text": "You are required to vote for your 1st, 2nd and 3rd choice. Do not put more than the numbers 1, 2 and 3 on the ballot paper.", "source": "pngec-lpv-poster-2005", "section": "page 1", "check": null },
-  { "id": "informal-ballots", "group": "formality", "status": "unconfirmed", "text": null, "source": null, "section": null, "check": null },
-  { "id": "check-enrolment", "group": "enrolment", "status": "unconfirmed", "text": null, "source": null, "section": null, "check": null }
+  { "id": "first-choice", "group": "marking", "status": "confirmed", "text": "Write a number 1 in the box beside the candidate who is your first choice.", "source": "pngec-lpv-poster-2005", "section": "page 1" },
+  { "id": "second-and-third-choice", "group": "marking", "status": "confirmed", "text": "Write a number 2 beside your second choice, and a number 3 beside your third choice.", "source": "pngec-lpv-poster-2005", "section": "page 1" },
+  { "id": "all-three-choices", "group": "marking", "status": "confirmed", "text": "You are required to vote for your 1st, 2nd and 3rd choice. Do not put more than the numbers 1, 2 and 3 on the ballot paper.", "source": "pngec-lpv-poster-2005", "section": "page 1" },
+  { "id": "no-other-mark", "group": "marking", "status": "confirmed", "text": "Do not put any other mark on the ballot paper.", "source": "pngec-lpv-poster-2005", "section": "page 1" },
+  { "id": "informal-ballots", "group": "formality", "status": "unconfirmed", "text": null, "source": null, "section": null },
+  { "id": "check-enrolment", "group": "enrolment", "status": "unconfirmed", "text": null, "source": null, "section": null }
 ]

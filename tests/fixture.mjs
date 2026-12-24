@@ -16,9 +16,9 @@ export const fixture = () => ({
   seats: [seat("whole", "Whole City", { kind: "regional" }), seat("east", "East Side"), seat("bay", "Bay Side")],
   places: [place("hill", "Hill and Creek", ["Hill", "Creek"], ["east"]), place("creek-village", "Creek village", ["Creek"], ["bay"])],
   ballot: [
-    { id: "mark", group: "marking", status: "confirmed", text: "Fixture marking rule.", source: "official", section: "page 9", check: null },
-    { id: "informal", group: "formality", status: "unconfirmed", text: null, source: null, section: null, check: null },
-    { id: "enrol", group: "enrolment", status: "unconfirmed", text: null, source: null, section: null, check: null },
+    { id: "mark", group: "marking", status: "confirmed", text: "Fixture marking rule.", source: "official", section: "page 9" },
+    { id: "informal", group: "formality", status: "unconfirmed", text: null, source: null, section: null },
+    { id: "enrol", group: "enrolment", status: "unconfirmed", text: null, source: null, section: null },
   ],
   funding: [],
   corrections: [],

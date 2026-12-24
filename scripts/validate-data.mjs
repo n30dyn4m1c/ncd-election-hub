@@ -3,7 +3,6 @@
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { CHECK_KINDS } from "../src/ballot.mjs";
 
 export const DATE_STATUSES = ["unconfirmed", "announced", "gazetted", "changed"];
 export const BOUNDARY_STATUSES = ["unchanged", "changed", "pending"];
@@ -125,7 +124,7 @@ function checkPlaces(places, byId, seatIds, err) {
   });
 }
 
-/** Ballot and enrolment rules: a rule's wording and check exist only once an official source backs it. */
+/** Ballot and enrolment rules: a rule's wording exists only once an official source backs it. */
 function checkBallot(rules, byId, err) {
   if (!Array.isArray(rules)) return err("must be an array");
   const seen = new Set();
@@ -142,14 +141,9 @@ function checkBallot(rules, byId, err) {
       else if (!src.official) err(`${at}: a confirmed rule needs an official source; "${r.source}" is not`);
       if (typeof r.text !== "string" || !r.text) err(`${at}: a confirmed rule needs its text`);
     } else {
-      for (const k of ["text", "source", "check"]) if (r[k] !== null) err(`${at}: an unconfirmed rule must leave ${k} null`);
+      for (const k of ["text", "source"]) if (r[k] !== null) err(`${at}: an unconfirmed rule must leave ${k} null`);
     }
     if (r.section !== null && (typeof r.section !== "string" || !r.section)) err(`${at}: section must be text or null`);
-    if (r.check !== null && r.check !== undefined) {
-      const params = CHECK_KINDS[r.check.kind];
-      if (!params) err(`${at}: check kind must be one of ${Object.keys(CHECK_KINDS).join(", ")}`);
-      else for (const k of params) if (!(Number.isInteger(r.check[k]) && r.check[k] > 0)) err(`${at}: check needs a whole number ${k}`);
-    }
   });
 }
 

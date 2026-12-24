@@ -46,18 +46,12 @@ td{color:var(--ink2)}
 .filter label{display:block;font-weight:600;color:var(--ink);margin-bottom:4px}
 .filter input{font:inherit;width:100%;max-width:28em;padding:8px 10px;border:1px solid var(--muted);border-radius:4px;background:var(--surface);color:var(--ink)}
 [hidden]{display:none!important}
-h3 .tag{margin:0 0 0 6px;vertical-align:2px;font-weight:400}
 .pending{margin:18px 0}
-.ballot{list-style:none;padding:0;max-width:24em}
-.ballot li{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px 12px}
-.practice select,.practice button{font:inherit;padding:6px 10px;border:1px solid var(--muted);border-radius:4px;background:var(--surface);color:var(--ink)}
-.practice button{cursor:pointer;font-weight:600}
-#pbResult p{margin-top:12px;color:var(--ink);font-weight:600}
 @media print{
   :root,:root[data-theme="dark"]{--bg:#fff;--surface:#fff;--ink:#000;--ink2:#000;--muted:#333;--line:#999}
   body{font-size:12pt}
   .wrap{max-width:none;padding:0}
-  .crumb,.no-print,.theme-btn,.foot-links{display:none!important}
+  .crumb,.theme-btn,.foot-links{display:none!important}
   h1{font-size:24pt}
   h2{font-size:15pt;margin:14pt 0 6pt;break-after:avoid}
   a{color:#000}

@@ -1,8 +1,7 @@
-// V2 and V3: the voter pages under /vote/, built from data/. Page copy is held
+// The voter pages under /vote/, built from data/. Page copy is held
 // in COPY by language so a Tok Pisin version can reuse the structure later;
 // only English is published.
 import { page, esc } from "./layout.mjs";
-import { formality } from "./ballot.mjs";
 
 /** Plain-words label and explanation for each place confidence. */
 export const PLACE_LABELS = {
@@ -17,32 +16,14 @@ const COPY = {
   en: {
     howToVote: {
       title: "How to vote",
-      description: "How to mark a formal 1-2-3 ballot in the NCD, what makes a ballot informal, and how to check your enrolment, with the source for each rule.",
+      description: "How to mark a 1-2-3 ballot in the NCD and how to check your enrolment, with the source for each rule.",
       eyebrow: "Vote",
       h1: "How to vote",
-      lede: (regional) => `How to mark your ballot under 1-2-3 voting (limited preferential voting), what makes a ballot informal, and how to check you are enrolled. ${esc(regional)}`,
-      pendingH: "Rules not yet confirmed",
-      pendingSomeH: "Some rules are not yet confirmed",
-      pending: (href, title) => `This site only publishes election rules it has checked against the Organic Law on National and Local-level Government Elections or material from the PNG Electoral Commission. Rules it has not yet checked say "Not yet confirmed" below. Until they are confirmed, follow the instructions on your ballot paper and from polling officials, and see the <a href="${href}">${title}</a>.`,
+      lede: (regional) => `How to mark your ballot under 1-2-3 voting (limited preferential voting), and how to check you are enrolled. ${esc(regional)}`,
       markingH: "Marking your ballot",
-      ruleTitle: {
-        "how-to-mark": "How to mark your choices",
-        "how-many-preferences": "How many choices to number",
-        "informal-ballots": "What makes a ballot informal",
-        "check-enrolment": "How to check your enrolment",
-      },
-      unconfirmed: "Not yet confirmed",
-      unconfirmedText: "This site has not yet checked this rule against an official source, so it does not state it here.",
-      sourceLine: (link, section) => `Source: ${link}${section ? `, ${section}` : ""}.`,
-      practiceH: "Practice ballot",
-      practiceWaiting: "A practice ballot will appear here once the rules above are confirmed, so it can never tell you something the official rules do not say.",
-      practiceIntro: "Number the boxes as you would on the day, then check your ballot. The candidates are made up. Nothing you enter leaves this device.",
-      practiceNoJs: "The practice ballot needs JavaScript. The rules above are all you need to mark a real ballot.",
-      candidate: (i) => `Candidate ${"ABCDEFGH"[i]}`,
-      blank: "No number",
-      checkBtn: "Check my ballot",
-      formal: "Formal: this ballot follows every confirmed rule above.",
-      informal: "Informal: this ballot would not be counted, because it breaks these rules:",
+      bothBallots: "Mark your Open ballot and your Regional ballot the same way:",
+      informalPending: (href, title) => `This site has not confirmed what makes a ballot informal, so ask the <a href="${href}">${title}</a>.`,
+      sourceLine: (links) => `Source: ${links}.`,
       enrolmentH: "Check your enrolment",
       enrolmentPending: (href, title) => `The PNG Electoral Commission keeps the electoral roll. This site has not yet confirmed how voters can check their enrolment for 2027, so ask the <a href="${href}">${title}</a>.`,
       whichSeat: "Not sure which seat you are in? Find your suburb or village",
@@ -140,50 +121,21 @@ ${FILTER_SCRIPT}`,
   });
 }
 
-const BALLOT_SIZE = 6;
-
-/** Practice ballot: only rendered when at least one confirmed rule carries a check. */
-function practiceBallot(rules, t) {
-  const live = rules.filter((r) => r.status === "confirmed" && r.check).map((r) => ({ id: r.id, status: r.status, check: r.check, text: r.text }));
-  if (!live.length) return `  <p class="empty">${t.practiceWaiting}</p>`;
-  const opts = `<option value="">${t.blank}</option>` + Array.from({ length: BALLOT_SIZE }, (_, i) => `<option>${i + 1}</option>`).join("");
-  const rows = Array.from({ length: BALLOT_SIZE }, (_, i) =>
-    `      <li><label for="pb${i}">${t.candidate(i)}</label> <select id="pb${i}" class="pb-mark">${opts}</select></li>`).join("\n");
-  return `  <p class="js-off">${t.practiceNoJs}</p>
-  <form class="practice" id="practice" hidden>
-    <p>${t.practiceIntro}</p>
-    <ol class="ballot">
-${rows}
-    </ol>
-    <button type="submit">${t.checkBtn}</button>
-    <div id="pbResult" aria-live="polite"></div>
-  </form>
-<script>(function(){var formality=${formality.toString()};
-var rules=${JSON.stringify(live).replace(/</g, "\\u003c")},f=document.getElementById("practice"),out=document.getElementById("pbResult"),
-T={formal:${JSON.stringify(t.formal)},informal:${JSON.stringify(t.informal)}};
-f.hidden=false;[].forEach.call(document.querySelectorAll(".js-off"),function(e){e.hidden=true});
-f.addEventListener("submit",function(e){e.preventDefault();var marks=[].map.call(f.querySelectorAll(".pb-mark"),function(s){return s.value?parseInt(s.value,10):null}),
-r=formality(marks,rules);out.textContent="";var p=document.createElement("p");p.textContent=r.formal?T.formal:T.informal;out.appendChild(p);
-if(!r.formal){var ul=document.createElement("ul");rules.forEach(function(x){if(r.broken.indexOf(x.id)>-1){var li=document.createElement("li");li.textContent=x.text;ul.appendChild(li)}});out.appendChild(ul)}})})();</script>`;
-}
-
 export function howToVoteHtml(data, lang = "en") {
   const t = COPY[lang].howToVote;
   const src = new Map(data.sources.map((s) => [s.id, s]));
   const pngec = src.get("pngec-home");
   const regional = data.seats.find((s) => s.kind === "regional");
-  const rule = (r) => {
-    const title = t.ruleTitle[r.id] || r.id;
-    if (r.status !== "confirmed") return `  <h3>${title} <span class="tag">${t.unconfirmed}</span></h3>
-  <p>${t.unconfirmedText}</p>`;
-    const s = src.get(r.source);
-    return `  <h3>${title}</h3>
-  <p>${esc(r.text)}</p>
-  <p class="note">${t.sourceLine(`<a href="${esc(s.url)}">${esc(s.title)}</a>`, r.section && esc(r.section))}</p>`;
+  const confirmed = (group) => data.ballot.filter((r) => r.group === group && r.status === "confirmed");
+  /** One source line for the given rules, naming each source once. */
+  const sourceLine = (rules) => {
+    const links = rules.map((r) => `<a href="${esc(src.get(r.source).url)}">${esc(src.get(r.source).title)}</a>${r.section ? `, ${esc(r.section)}` : ""}`);
+    return `  <p class="note">${t.sourceLine([...new Set(links)].join("; "))}</p>`;
   };
-  const group = (g) => data.ballot.filter((r) => r.group === g);
-  const anyPending = data.ballot.some((r) => r.status !== "confirmed");
-  const enrol = group("enrolment");
+  /** Each confirmed rule in the group as text plus source, or `pending` when there is none. */
+  const rules = (group, pending) =>
+    confirmed(group).map((r) => `  <p>${esc(r.text)}</p>\n${sourceLine([r])}`).join("\n") || `  <p>${pending(esc(pngec.url), esc(pngec.title))}</p>`;
+  const marking = confirmed("marking");
   return page({
     path: "vote/index.html",
     title: t.title,
@@ -192,24 +144,16 @@ export function howToVoteHtml(data, lang = "en") {
     h1: t.h1,
     lede: t.lede(regional ? regional.blurb : ""),
     body: `
-${anyPending ? `  <div class="empty pending">
-  <p><b>${data.ballot.some((r) => r.status === "confirmed") ? t.pendingSomeH : t.pendingH}.</b> ${t.pending(esc(pngec.url), esc(pngec.title))}</p>
-  </div>
-` : ""}
-  <section data-job="formal-ballot">
   <h2>${t.markingH}</h2>
-${[...group("marking"), ...group("formality")].map(rule).join("\n")}
-  </section>
+  <p>${t.bothBallots}</p>
+  <ul>
+${marking.map((r) => `    <li>${esc(r.text)}</li>`).join("\n")}
+  </ul>
+${sourceLine(marking)}
+${rules("formality", t.informalPending)}
 
-  <section class="no-print">
-  <h2>${t.practiceH}</h2>
-${practiceBallot(data.ballot, t)}
-  </section>
-
-  <section data-job="enrolment">
   <h2>${t.enrolmentH}</h2>
-${enrol.some((r) => r.status === "confirmed") ? enrol.map(rule).join("\n") : `  <p>${t.enrolmentPending(esc(pngec.url), esc(pngec.title))}</p>`}
-  </section>
+${rules("enrolment", t.enrolmentPending)}
 
   <p><a href="which-seat/">${t.whichSeat}</a></p>`,
   });
