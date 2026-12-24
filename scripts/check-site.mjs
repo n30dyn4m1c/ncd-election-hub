@@ -4,9 +4,6 @@ import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import { join, dirname, relative, posix } from "node:path";
 import { gzipSync } from "node:zlib";
 import { fileURLToPath } from "node:url";
-import { TRUST_LINKS } from "../src/layout.mjs";
-
-const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 
 /** Hosts a page may load resources (scripts, styles, fonts, images, frames) from. Links to sources are fine anywhere. */
 export const RESOURCE_HOSTS = [];
@@ -40,24 +37,6 @@ function target(page, url) {
 
 const hrefs = (html) => attrs(html, /<a\b[^>]*\shref=(?:"([^"]*)"|'([^']*)'|([^\s>]+))/gi);
 
-/** Pages reachable from index.html within `depth` links, as Map of page → links needed. */
-function reachable(dir, pages, depth) {
-  const seen = new Map([["index.html", 0]]);
-  let frontier = ["index.html"];
-  for (let d = 1; d <= depth; d++) {
-    const next = [];
-    for (const p of frontier) {
-      for (const u of hrefs(stripScripts(stripComments(readFileSync(join(dir, p), "utf8"))))) {
-        if (isExternal(u) || u.startsWith("#")) continue;
-        const t = target(p, u);
-        if (t && pages.includes(t) && !seen.has(t)) { seen.set(t, d); next.push(t); }
-      }
-    }
-    frontier = next;
-  }
-  return seen;
-}
-
 function resolveInternal(dir, page, url) {
   const clean = url.split("#")[0].split("?")[0];
   if (!clean) return true; // pure fragment or query
@@ -70,9 +49,8 @@ function resolveInternal(dir, page, url) {
 }
 
 /** Returns { area: [error, ...] }. */
-/** Returns { area: [error, ...] }. `jobs` defaults to tests/jobs.json. */
-export function checkSite(dir, { jobs = JSON.parse(readFileSync(join(REPO_ROOT, "tests", "jobs.json"), "utf8")) } = {}) {
-  const out = { pages: [], footer: [], links: [], hosts: [], budget: [], jobs: [] };
+export function checkSite(dir) {
+  const out = { pages: [], footer: [], links: [], hosts: [], budget: [] };
   const files = walk(dir);
   const pages = files.filter((f) => f.endsWith(".html"));
   if (!pages.length) out.pages.push("no HTML pages found");
@@ -98,9 +76,7 @@ export function checkSite(dir, { jobs = JSON.parse(readFileSync(join(REPO_ROOT, 
     else {
       if (!footer[1].includes(INDEPENDENCE_TEXT)) out.footer.push(at("footer lacks the independence statement"));
       if (!/href=["']https:\/\/pngec\.gov\.pg\/?["']/.test(footer[1])) out.footer.push(at("footer lacks the pngec.gov.pg link"));
-      const linked = new Set(hrefs(footer[1]).filter((u) => !isExternal(u)).map((u) => target(page, u)));
-      for (const [path, label] of TRUST_LINKS)
-        if (!linked.has(posix.join(path, "index.html"))) out.footer.push(at(`footer lacks a link to ${label} (${path})`));
+      if (!hrefs(footer[1]).some((u) => !isExternal(u) && target(page, u) === "about/index.html")) out.footer.push(at("footer lacks a link to about/"));
     }
 
     // links: every internal href/src resolves to a built file
@@ -132,18 +108,6 @@ export function checkSite(dir, { jobs = JSON.parse(readFileSync(join(REPO_ROOT, 
     const kind = TOOL_PREFIXES.some((p) => f.startsWith(p)) ? "tool" : "content";
     if (size > BUDGET[kind]) out.budget.push(`${f}: ${size} bytes gzipped, over the ${kind} budget of ${BUDGET[kind]}`);
   }
-  // jobs: every live job's page carries its data-job marker and is within two links of home
-  const near = pages.includes("index.html") ? reachable(dir, pages, 2) : new Map();
-  const live = [];
-  for (const j of jobs) {
-    if (j.status !== "live") continue;
-    live.push(j.id);
-    const t = target("index.html", j.page);
-    if (!pages.includes(t)) { out.jobs.push(`${j.id}: page ${j.page} does not exist`); continue; }
-    if (!new RegExp(`data-job=["']${j.id}["']`).test(readFileSync(join(dir, t), "utf8"))) out.jobs.push(`${j.id}: ${j.page} has no data-job="${j.id}" marker`);
-    if (!near.has(t)) out.jobs.push(`${j.id}: ${j.page} is more than two links from home`);
-  }
-  out.jobs.summary = `${live.join(", ")} OK (${jobs.length - live.length} planned)`;
   return out;
 }
 
@@ -155,7 +119,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   }
   let failed = false;
   for (const [area, errors] of Object.entries(checkSite(dir))) {
-    if (!errors.length) console.log(`${area}: ${errors.summary || "OK"}`);
+    if (!errors.length) console.log(`${area}: OK`);
     else {
       failed = true;
       console.error(`${area}: ${errors.length} error(s)`);

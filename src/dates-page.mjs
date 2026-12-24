@@ -1,37 +1,28 @@
-// V4: the dates page (/dates/) and its calendar file, built from data/dates.json.
+// The dates page (/dates/), built from data/dates.json.
 // Page copy is held in COPY by language so a Tok Pisin version can reuse the
 // structure later; only English is published.
 import { page, esc } from "./layout.mjs";
-import { formatSpan, formatDate, STATUS_TEXT } from "./dates.mjs";
-
-export const ICS_PATH = "dates/ncd-2027.ics";
+import { formatSpan, formatDate, statusInline, STATUS_TEXT } from "./dates.mjs";
 
 const COPY = {
   en: {
     title: "Election dates",
-    description: "Key dates for the 2027 election in the five NCD seats, how sure each one is, where it comes from, and what has changed. Add them to your calendar.",
+    description: "Key dates for the 2027 election in the five NCD seats, how sure each one is, where it comes from, and what has changed.",
     eyebrow: "Dates",
     h1: "Election dates",
     lede: "Key dates for the 2027 election in the NCD, how sure each one is, and where it comes from. PNG election timetables can move, so check the label on each date.",
     datesH: "Key dates",
     status: "Status",
     source: "Source",
-    calendarH: "Add the dates to your calendar",
-    calendar: (href) => `<a href="${href}">Download the calendar file</a> (ncd-2027.ics). It works with most phone and computer calendars. If a date changes, download it again to update your calendar.`,
     changesH: "What has changed",
     changesNone: "No changes recorded yet.",
     changesNoneMore: "When an official date moves, the old and new dates will be listed here with the date of the change.",
     changeLine: (label, was, now, on) => `<b>${label}</b>: was ${was}, now ${now}. ${on ? `Changed ${on}.` : "Date of the change not recorded."}`,
     whenWhereH: "When and where do I vote",
-    when: (span, status) => `Polling in the NCD is listed for <b>${span}</b> (${status.toLowerCase()}).`,
+    when: (span, status) => `Polling in the NCD is listed for <b>${span}</b> (${status}).`,
     where: (href, title) => `This site does not list polling places yet. For where to vote, check with the PNG Electoral Commission: <a href="${href}">${title}</a>.`,
-    calName: "NCD Election Hub: 2027 dates",
-    calSummary: (label, status) => `${label} (NCD 2027, ${status.toLowerCase()})`,
-    calDesc: (status, title, url) => `Status: ${status}. Source: ${title} ${url}. From the NCD Election Hub, an independent site. It is not the PNG Electoral Commission.`,
   },
 };
-
-const statusShort = (s) => STATUS_TEXT[s].split(":")[0];
 
 /** The dates page HTML. */
 export function datesHtml(data, lang = "en") {
@@ -60,61 +51,16 @@ export function datesHtml(data, lang = "en") {
   <ul class="rules">
 ${items}
   </ul>
-  <p>${t.calendar("ncd-2027.ics")}</p>
 
-  <section data-job="when-where">
   <h2>${t.whenWhereH}</h2>
-${polling ? `  <p>${t.when(formatSpan(polling), statusShort(polling.status))}</p>\n` : ""}  <p>${t.where(esc(pngec.url), esc(pngec.title))}</p>
-  </section>
+${polling ? `  <p>${t.when(formatSpan(polling), statusInline(polling.status))}</p>\n` : ""}  <p>${t.where(esc(pngec.url), esc(pngec.title))}</p>
 
-  <section data-job="whats-changed">
   <h2>${t.changesH}</h2>
-${changeBody}
-  </section>`,
+${changeBody}`,
   });
 }
 
-const ymd = (iso) => iso.replace(/-/g, "");
-const nextDay = (iso) => new Date(Date.parse(iso + "T00:00:00Z") + 86400000).toISOString().slice(0, 10);
-/** Escape TEXT values (RFC 5545 §3.3.11). */
-const icsText = (s) => String(s).replace(/[\\;,]/g, (c) => "\\" + c).replace(/\n/g, "\\n");
-/** Fold lines longer than 75 octets (RFC 5545 §3.1). */
-function fold(line) {
-  const out = [];
-  let cur = "", size = 0;
-  for (const ch of line) {
-    const n = Buffer.byteLength(ch);
-    if (size + n > (out.length ? 74 : 75)) { out.push(cur); cur = ""; size = 0; }
-    cur += ch; size += n;
-  }
-  out.push(cur);
-  return out.join("\r\n ");
-}
-
-/** The calendar file: one all-day VEVENT per date. DTEND is the day after the last day (exclusive). */
-export function datesIcs(data, { stamp = new Date(), lang = "en" } = {}) {
-  const t = COPY[lang];
-  const src = new Map(data.sources.map((s) => [s.id, s]));
-  const dtstamp = stamp.toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
-  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//NCD Election Hub//Election dates//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", `X-WR-CALNAME:${icsText(t.calName)}`];
-  for (const d of data.dates) {
-    const s = src.get(d.source);
-    lines.push("BEGIN:VEVENT",
-      `UID:${d.id}-2027@ncd-election-hub`,
-      `DTSTAMP:${dtstamp}`,
-      `DTSTART;VALUE=DATE:${ymd(d.start)}`,
-      `DTEND;VALUE=DATE:${ymd(nextDay(d.end || d.start))}`,
-      `SUMMARY:${icsText(t.calSummary(d.label, statusShort(d.status)))}`,
-      `DESCRIPTION:${icsText(t.calDesc(STATUS_TEXT[d.status], s.title, s.url))}`,
-      `URL:${s.url}`,
-      "TRANSP:TRANSPARENT",
-      "END:VEVENT");
-  }
-  lines.push("END:VCALENDAR");
-  return lines.map(fold).join("\r\n") + "\r\n";
-}
-
-/** Dates page and calendar file as a Map of site path to contents. */
-export function datesPages(data, opts) {
-  return new Map([["dates/index.html", datesHtml(data)], [ICS_PATH, datesIcs(data, opts)]]);
+/** The dates page as a Map of site path to HTML. */
+export function datesPages(data) {
+  return new Map([["dates/index.html", datesHtml(data)]]);
 }

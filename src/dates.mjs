@@ -31,3 +31,9 @@ export const STATUS_TEXT = {
   gazetted: "Published in the National Gazette",
   changed: "Changed from an earlier official date",
 };
+
+/** The short label alone: "Unconfirmed". */
+export const statusShort = (status) => STATUS_TEXT[status].split(":")[0];
+
+/** The short label for use mid-sentence: "announced by PNGEC". */
+export const statusInline = (status) => statusShort(status).replace(/^./, (c) => c.toLowerCase());

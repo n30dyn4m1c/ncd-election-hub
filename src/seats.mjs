@@ -1,8 +1,8 @@
-// V1: one page per seat under /seats/<id>/, built from data/. Page copy is held
+// One page per seat under /seats/<id>/, built from data/. Page copy is held
 // in COPY by language so a Tok Pisin version can reuse the structure later;
 // only English is published.
 import { page, esc } from "./layout.mjs";
-import { formatSpan, formatDate, STATUS_TEXT } from "./dates.mjs";
+import { formatSpan, formatDate, statusInline } from "./dates.mjs";
 import { PLACE_LABELS } from "./vote.mjs";
 
 const COPY = {
@@ -22,7 +22,7 @@ const COPY = {
       pending: "This is a new seat for 2027 and its boundaries have not been published yet, so it is not yet known exactly which suburbs and villages are in it. Every place listed above is marked as not confirmed for that reason. This page will be updated when the PNG Electoral Commission publishes the boundaries.",
     },
     datesH: "Key dates",
-    datesMore: "All dates, what has changed, and a calendar file",
+    datesMore: "All dates, and what has changed",
     resultH: "The 2022 result",
     resultNew: "This is a new seat, so it has no 2022 result.",
     resultNone: (link) => `Not yet captured. This site has not yet recorded checked 2022 figures for this seat. They are published at ${link}.`,
@@ -32,7 +32,7 @@ const COPY = {
     informal: "Informal ballots",
     field: "Candidates",
     leader: "First preferences for the leading candidate",
-    resultFrom: (link, official) => `From ${link}${official ? "" : " (an unofficial copy of the PNG Electoral Commission's results page)"}.`,
+    resultFrom: (link, publisher, official) => `From ${link}. Publisher: ${publisher}${official ? "" : ", not official"}.`,
     candidatesH: "Candidates for 2027",
     candidates: (span) => `Candidates are not listed yet. Nominations are due ${span}. This site will list candidates once the PNG Electoral Commission publishes them, in ballot order once that is set.`,
     sourcesH: "Sources",
@@ -71,7 +71,7 @@ ${places.map((p) => `    <li><b>${esc(p.name)}</b> <span class="tag">${L[p.confi
   <ul>
 ${rows.join("\n")}
   </ul>
-  <p>${t.resultFrom(link(r.source), src.get(r.source).official)}</p>`;
+  <p>${t.resultFrom(link(r.source), esc(src.get(r.source).publisher), src.get(r.source).official)}</p>`;
   }
 
   const noms = data.dates.find((d) => d.id === "nominations");
@@ -94,17 +94,15 @@ ${areas}
 
   <h2>${t.datesH}</h2>
   <ul>
-${data.dates.map((d) => `    <li><b>${esc(d.label)}</b>: ${formatSpan(d)} (${STATUS_TEXT[d.status].split(":")[0].toLowerCase()})</li>`).join("\n")}
+${data.dates.map((d) => `    <li><b>${esc(d.label)}</b>: ${formatSpan(d)} (${statusInline(d.status)})</li>`).join("\n")}
   </ul>
   <p><a href="../../dates/">${t.datesMore}</a></p>
 
-  <section data-job="seat-2022">
   <h2>${t.resultH}</h2>
 ${result}
-  </section>
 
   <h2>${t.candidatesH}</h2>
-  <p>${t.candidates(noms ? formatSpan(noms) + ` (${STATUS_TEXT[noms.status].split(":")[0].toLowerCase()})` : "")}</p>
+  <p>${t.candidates(noms ? formatSpan(noms) + ` (${statusInline(noms.status)})` : "")}</p>
 
   <h2>${t.sourcesH}</h2>
   <ul>

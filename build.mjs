@@ -5,9 +5,9 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync, copyFileSync } from "no
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadData } from "./scripts/validate-data.mjs";
-import { INDEPENDENCE, THEME_HEAD, footer, esc } from "./src/layout.mjs";
-import { formatDate, formatSpan } from "./src/dates.mjs";
-import { aboutPages } from "./src/about.mjs";
+import { INDEPENDENCE, footer, esc } from "./src/layout.mjs";
+import { formatDate, formatSpan, statusShort } from "./src/dates.mjs";
+import { aboutHtml } from "./src/about.mjs";
 import { datesPages } from "./src/dates-page.mjs";
 import { votePages } from "./src/vote.mjs";
 import { seatPages } from "./src/seats.mjs";
@@ -17,8 +17,8 @@ const ROOT = dirname(fileURLToPath(import.meta.url));
 export { INDEPENDENCE } from "./src/layout.mjs";
 export { formatDate, formatSpan } from "./src/dates.mjs";
 
-const dateSpans = (dates, opts, indent) =>
-  dates.map((d) => `${indent}<span>${esc(d.label)}<b>${formatSpan(d, opts)}</b></span>`).join("\n");
+const dateSpans = (dates, opts, indent, status = () => "") =>
+  dates.map((d) => `${indent}<span>${esc(d.label)}<b>${formatSpan(d, opts)}</b>${status(d)}</span>`).join("\n");
 
 const seatCard = (s) => {
   const tag = s.boundary_status === "pending" ? '<span class="tag">Boundaries pending</span>' : "";
@@ -35,10 +35,8 @@ export function fill(template, data, file, path = "index.html") {
         return `<p>${INDEPENDENCE}</p>`;
       case "footer":
         return footer(path);
-      case "theme-head":
-        return THEME_HEAD;
       case "dates":
-        if (arg === undefined) return dateSpans(data.dates, { withYear: true }, "    ");
+        if (arg === undefined) return dateSpans(data.dates, { withYear: true }, "    ", (d) => statusShort(d.status));
         if (arg === "short") return dateSpans(data.dates, { withYear: false }, "      ");
         break;
       case "seats":
@@ -62,8 +60,8 @@ export function renderPages(root = ROOT) {
   const pages = new Map();
   pages.set("index.html", fill(read("home.html"), data, "src/home.html", "index.html"));
   pages.set("count-lab/index.html", fill(read("count-lab/index.html"), data, "src/count-lab/index.html", "count-lab/index.html"));
-  for (const [path, html] of aboutPages(data)) pages.set(path, html);
-  for (const [path, body] of datesPages(data)) pages.set(path, body);
+  pages.set("about/index.html", aboutHtml());
+  for (const [path, html] of datesPages(data)) pages.set(path, html);
   for (const [path, html] of votePages(data)) pages.set(path, html);
   for (const [path, html] of seatPages(data)) pages.set(path, html);
   pages.set("assets/site.css", read("assets/site.css"));

@@ -3,7 +3,6 @@
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { CHECK_KINDS } from "../src/ballot.mjs";
 
 export const DATE_STATUSES = ["unconfirmed", "announced", "gazetted", "changed"];
 export const BOUNDARY_STATUSES = ["unchanged", "changed", "pending"];
@@ -12,7 +11,6 @@ export const RESULT_STAGES = ["preliminary", "final"];
 export const RULE_STATUSES = ["confirmed", "unconfirmed"];
 export const RULE_GROUPS = ["marking", "formality", "enrolment"];
 export const PLACE_CONFIDENCE = ["official", "derived", "unconfirmed"];
-export const FUNDING_KINDS = ["enhanced-profile", "briefing", "sponsorship", "grant", "partnership", "test"];
 
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 const isIso = (s) => typeof s === "string" && ISO.test(s) && !Number.isNaN(Date.parse(s + "T00:00:00Z"));
@@ -22,7 +20,7 @@ export function loadData(dir) {
   const read = (f) => JSON.parse(readFileSync(join(dir, f), "utf8"));
   return {
     sources: read("sources.json"), dates: read("dates.json"), seats: read("seats.json"),
-    places: read("places.json"), ballot: read("ballot.json"), funding: read("funding.json"), corrections: read("corrections.json"), config: read("config.json"),
+    places: read("places.json"), ballot: read("ballot.json"),
   };
 }
 
@@ -125,7 +123,7 @@ function checkPlaces(places, byId, seatIds, err) {
   });
 }
 
-/** Ballot and enrolment rules: a rule's wording and check exist only once an official source backs it. */
+/** Ballot and enrolment rules: a rule's wording exists only once an official source backs it. */
 function checkBallot(rules, byId, err) {
   if (!Array.isArray(rules)) return err("must be an array");
   const seen = new Set();
@@ -142,49 +140,15 @@ function checkBallot(rules, byId, err) {
       else if (!src.official) err(`${at}: a confirmed rule needs an official source; "${r.source}" is not`);
       if (typeof r.text !== "string" || !r.text) err(`${at}: a confirmed rule needs its text`);
     } else {
-      for (const k of ["text", "source", "check"]) if (r[k] !== null) err(`${at}: an unconfirmed rule must leave ${k} null`);
+      for (const k of ["text", "source"]) if (r[k] !== null) err(`${at}: an unconfirmed rule must leave ${k} null`);
     }
     if (r.section !== null && (typeof r.section !== "string" || !r.section)) err(`${at}: section must be text or null`);
-    if (r.check !== null && r.check !== undefined) {
-      const params = CHECK_KINDS[r.check.kind];
-      if (!params) err(`${at}: check kind must be one of ${Object.keys(CHECK_KINDS).join(", ")}`);
-      else for (const k of params) if (!(Number.isInteger(r.check[k]) && r.check[k] > 0)) err(`${at}: check needs a whole number ${k}`);
-    }
-  });
-}
-
-function checkFunding(funding, err) {
-  if (!Array.isArray(funding)) return err("must be an array");
-  const seen = new Set();
-  funding.forEach((f, i) => {
-    const at = `funding[${i}]${f && f.id ? ` (${f.id})` : ""}`;
-    if (!f || typeof f.id !== "string" || !f.id) return err(`${at}: missing id`);
-    if (seen.has(f.id)) err(`${at}: duplicate id`);
-    seen.add(f.id);
-    if (!isIso(f.date)) err(`${at}: date must be YYYY-MM-DD`);
-    for (const k of ["payer", "purpose"]) if (typeof f[k] !== "string" || !f[k]) err(`${at}: missing ${k}`);
-    if (!FUNDING_KINDS.includes(f.kind)) err(`${at}: kind must be one of ${FUNDING_KINDS.join(", ")}`);
-    if (typeof f.amount_kina !== "number" || !(f.amount_kina >= 0)) err(`${at}: amount_kina must be a number, 0 or more`);
-  });
-}
-
-function checkCorrections(corrections, err) {
-  if (!Array.isArray(corrections)) return err("must be an array");
-  const seen = new Set();
-  corrections.forEach((c, i) => {
-    const at = `corrections[${i}]${c && c.id ? ` (${c.id})` : ""}`;
-    if (!c || typeof c.id !== "string" || !c.id) return err(`${at}: missing id`);
-    if (seen.has(c.id)) err(`${at}: duplicate id`);
-    seen.add(c.id);
-    if (!isIso(c.date)) err(`${at}: date must be YYYY-MM-DD`);
-    for (const k of ["page", "page_title", "was", "now"]) if (typeof c[k] !== "string" || !c[k]) err(`${at}: missing ${k}`);
-    if (typeof c.page === "string" && (/^[a-z]+:/i.test(c.page) || c.page.startsWith("/"))) err(`${at}: page must be a site path like "count-lab/"`);
   });
 }
 
 /** Returns { area: [error, ...] } for each area, in print order. */
 export function validate(data) {
-  const out = { sources: [], dates: [], seats: [], places: [], ballot: [], funding: [], corrections: [], config: [] };
+  const out = { sources: [], dates: [], seats: [], places: [], ballot: [] };
   const errFor = (area) => (msg) => out[area].push(msg);
   checkSources(data.sources, errFor("sources"));
   const byId = new Map((Array.isArray(data.sources) ? data.sources : []).filter((s) => s && s.id).map((s) => [s.id, s]));
@@ -193,11 +157,6 @@ export function validate(data) {
   const seatIds = new Set((Array.isArray(data.seats) ? data.seats : []).filter((s) => s && s.id).map((s) => s.id));
   checkPlaces(data.places, byId, seatIds, errFor("places"));
   checkBallot(data.ballot, byId, errFor("ballot"));
-  checkFunding(data.funding, errFor("funding"));
-  checkCorrections(data.corrections, errFor("corrections"));
-  const c = data.config, cerr = errFor("config");
-  if (!c || typeof c !== "object" || Array.isArray(c)) cerr("must be an object");
-  else if (c.contact_email !== null && !(typeof c.contact_email === "string" && /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(c.contact_email))) cerr("contact_email must be an email address or null");
   return out;
 }
 
