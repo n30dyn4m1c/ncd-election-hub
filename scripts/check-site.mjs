@@ -4,7 +4,6 @@ import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import { join, dirname, relative, posix } from "node:path";
 import { gzipSync } from "node:zlib";
 import { fileURLToPath } from "node:url";
-import { TRUST_LINKS } from "../src/layout.mjs";
 
 /** Hosts a page may load resources (scripts, styles, fonts, images, frames) from. Links to sources are fine anywhere. */
 export const RESOURCE_HOSTS = [];
@@ -77,9 +76,7 @@ export function checkSite(dir) {
     else {
       if (!footer[1].includes(INDEPENDENCE_TEXT)) out.footer.push(at("footer lacks the independence statement"));
       if (!/href=["']https:\/\/pngec\.gov\.pg\/?["']/.test(footer[1])) out.footer.push(at("footer lacks the pngec.gov.pg link"));
-      const linked = new Set(hrefs(footer[1]).filter((u) => !isExternal(u)).map((u) => target(page, u)));
-      for (const [path, label] of TRUST_LINKS)
-        if (!linked.has(posix.join(path, "index.html"))) out.footer.push(at(`footer lacks a link to ${label} (${path})`));
+      if (!hrefs(footer[1]).some((u) => !isExternal(u) && target(page, u) === "about/index.html")) out.footer.push(at("footer lacks a link to about/"));
     }
 
     // links: every internal href/src resolves to a built file

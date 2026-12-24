@@ -4,26 +4,19 @@
 export const INDEPENDENCE =
   'This site is independent. It is not the PNG Electoral Commission. For official enrolment, polling places and results, see <a href="https://pngec.gov.pg">pngec.gov.pg</a>.';
 
-/** Trust pages every footer links to, as [site path, label]. */
-export const TRUST_LINKS = [
-  ["about/", "About and charter"],
-  ["about/funding/", "Funding"],
-  ["about/corrections/", "Corrections"],
-  ["about/methodology/", "Methodology"],
-  ["about/privacy/", "Privacy"],
-];
+/** The site's public contact address, or null until the owner supplies one. Never a placeholder. */
+export const CONTACT_EMAIL = null;
 
 export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
-/** Prefix from a built file back to the site root: "index.html" → "", "about/funding/index.html" → "../../". */
+/** Prefix from a built file back to the site root: "index.html" → "", "vote/which-seat/index.html" → "../../". */
 export const rel = (path) => "../".repeat(path.split("/").length - 1);
 
-/** Footer contents for a page at `path`: independence statement and trust links. */
-export function footer(path) {
-  const root = rel(path);
-  const links = TRUST_LINKS.map(([href, label]) => `<a href="${root}${href}">${label}</a>`).join(" · ");
+/** Footer contents for a page at `path`: independence statement, about link and, once set, the contact address. */
+export function footer(path, email = CONTACT_EMAIL) {
+  const contact = email ? ` · <a href="mailto:${esc(email)}">${esc(email)}</a>` : "";
   return `<p>${INDEPENDENCE}</p>
-    <p class="foot-links">${links}</p>`;
+    <p class="foot-links"><a href="${rel(path)}about/">About this site</a>${contact}</p>`;
 }
 
 /** A complete content page using the shared stylesheet. */

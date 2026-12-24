@@ -20,7 +20,4 @@ export const fixture = () => ({
     { id: "informal", group: "formality", status: "unconfirmed", text: null, source: null, section: null },
     { id: "enrol", group: "enrolment", status: "unconfirmed", text: null, source: null, section: null },
   ],
-  funding: [],
-  corrections: [],
-  config: { contact_email: null },
 });

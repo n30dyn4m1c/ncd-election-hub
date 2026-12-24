@@ -7,7 +7,7 @@ import { fixture } from "./fixture.mjs";
 const DATA = fileURLToPath(new URL("../data", import.meta.url));
 const errors = (data) => Object.values(validate(data)).flat();
 
-const CLEAN = { sources: [], dates: [], seats: [], places: [], ballot: [], funding: [], corrections: [], config: [] };
+const CLEAN = { sources: [], dates: [], seats: [], places: [], ballot: [] };
 
 test("data validation: repository data is clean", () => {
   assert.deepEqual(validate(loadData(DATA)), CLEAN);
@@ -55,26 +55,6 @@ test("data validation: bad shapes are reported, not thrown", () => {
   d.seats[0].kind = "senate";
   const e = errors(d).join("\n");
   for (const re of [/end is before start/, /url must be https/, /duplicate id/, /kind must be one of/]) assert.match(e, re);
-});
-
-test("data validation: funding and corrections entries are checked", () => {
-  const d = fixture();
-  d.funding = [
-    { id: "t1", date: "2027-01-10", payer: "Test", kind: "test", amount_kina: 1, purpose: "Test payment" },
-    { id: "t1", date: "soon", payer: "", kind: "donation", amount_kina: -5, purpose: "x" },
-  ];
-  d.corrections = [{ id: "c1", date: "2027-01-11", page: "https://example.com", page_title: "Home", was: "a", now: "b" }];
-  const e = validate(d);
-  for (const re of [/duplicate id/, /date must be/, /missing payer/, /kind must be one of/, /amount_kina/]) assert.match(e.funding.join("\n"), re);
-  assert.match(e.corrections.join("\n"), /page must be a site path/);
-});
-
-test("data validation: contact_email is an address or null", () => {
-  const d = fixture();
-  d.config.contact_email = "not an email";
-  assert.match(validate(d).config.join(), /contact_email/);
-  d.config.contact_email = "errors@example.org";
-  assert.deepEqual(validate(d).config, []);
 });
 
 test("data validation: previous values and the change date are checked", () => {

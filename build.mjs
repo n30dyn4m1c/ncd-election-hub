@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import { loadData } from "./scripts/validate-data.mjs";
 import { INDEPENDENCE, footer, esc } from "./src/layout.mjs";
 import { formatDate, formatSpan } from "./src/dates.mjs";
-import { aboutPages } from "./src/about.mjs";
+import { aboutHtml } from "./src/about.mjs";
 import { datesPages } from "./src/dates-page.mjs";
 import { votePages } from "./src/vote.mjs";
 import { seatPages } from "./src/seats.mjs";
@@ -60,7 +60,7 @@ export function renderPages(root = ROOT) {
   const pages = new Map();
   pages.set("index.html", fill(read("home.html"), data, "src/home.html", "index.html"));
   pages.set("count-lab/index.html", fill(read("count-lab/index.html"), data, "src/count-lab/index.html", "count-lab/index.html"));
-  for (const [path, html] of aboutPages(data)) pages.set(path, html);
+  pages.set("about/index.html", aboutHtml());
   for (const [path, html] of datesPages(data)) pages.set(path, html);
   for (const [path, html] of votePages(data)) pages.set(path, html);
   for (const [path, html] of seatPages(data)) pages.set(path, html);

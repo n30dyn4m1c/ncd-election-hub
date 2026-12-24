@@ -10,11 +10,8 @@ import { footer } from "../src/layout.mjs";
 const page = ({ path = "index.html", lang = "en", h1 = "<h1>T</h1>", foot, head = "", body = "" } = {}) =>
   `<!doctype html><html lang="${lang}"><head><title>T</title><meta name="description" content="D">${head}</head><body>${h1}${body}${foot ?? `<footer>${footer(path)}</footer>`}</body></html>`;
 
-const TRUST = ["about/", "about/funding/", "about/corrections/", "about/methodology/", "about/privacy/"];
-const trustPages = Object.fromEntries(TRUST.map((p) => [p + "index.html", page({ path: p + "index.html" })]));
-
-function site(files, withTrust = true) {
-  if (withTrust) files = { ...trustPages, ...files };
+function site(files) {
+  files = { "about/index.html": page({ path: "about/index.html" }), ...files };
   const dir = mkdtempSync(join(tmpdir(), "check-site-"));
   for (const [p, body] of Object.entries(files)) {
     mkdirSync(join(dir, p, ".."), { recursive: true });
@@ -64,8 +61,7 @@ test("check-site: enforces the content gzip budget", () => {
   assert.match(errors(site({ "index.html": page({ body: `<p>${noise}</p>` }) })), /over the content budget/);
 });
 
-test("check-site: footer must link every trust page", () => {
-  const e = errors(site({ "index.html": page({ foot: `<footer><p>${footer("index.html").split("</p>")[0]}</p></footer>` }) }, false));
-  assert.match(e, /footer lacks a link to Funding/);
-  assert.match(e, /footer lacks a link to Privacy/);
+test("check-site: footer must link the about page", () => {
+  const e = errors(site({ "index.html": page({ foot: `<footer>${footer("index.html").split("</p>")[0]}</p></footer>` }) }));
+  assert.equal(e, "index.html: footer lacks a link to about/");
 });

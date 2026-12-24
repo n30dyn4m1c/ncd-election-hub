@@ -3,7 +3,7 @@
 _Claude Code keeps this file updated. Read it first in every session, after SPECS.md and AGENTS.md._
 
 ## Status
-**Current milestone:** M2
+**Current milestone:** M4
 **Last updated:** 2026-12-24 (in progress)
 **Blockers / questions for the owner:**
 - Contact email address. Build with `CONTACT_EMAIL = null`; the pull request stays a draft until the owner supplies it.
@@ -29,10 +29,10 @@ Every commit leaves `npm run check` green, so remove a feature together with its
 - [x] Verify: `npm run check`; engine golden test unchanged
 
 ### M3: One about page (scope 6–8)
-- [ ] `src/about.mjs` builds a single `/about/`; five corrections carried over as bullets
-- [ ] `CONTACT_EMAIL` in `src/layout.mjs`, with tests for set and null; footer links only `/about/`
-- [ ] Delete `funding.json`, `corrections.json`, `config.json` and their loader, validator and test branches; update the footer check in `check-site.mjs`
-- [ ] Verify: `npm run check`; `_site/about/` holds one file
+- [x] `src/about.mjs` builds a single `/about/`; five corrections carried over as bullets
+- [x] `CONTACT_EMAIL` in `src/layout.mjs`, with tests for set and null; footer links only `/about/`
+- [x] Delete `funding.json`, `corrections.json`, `config.json` and their loader, validator and test branches; update the footer check in `check-site.mjs`
+- [x] Verify: `npm run check`; `_site/about/` holds one file
 
 ### M4: Hibernate and CI (scope 9–10)
 - [ ] Home: remove the Tools section and rewrite the intro; no page links to Count Lab
@@ -54,6 +54,7 @@ Every commit leaves `npm run check` green, so remove a feature together with its
 - 2026-12-24 M1: tests no longer pin live data. Scratch-copy edits (a) polling moved, (b) final Regional result plus new North-West figures, (c) suburb entries split and (e) Motu-Koita changed each leave `npm run check` green with only `data/` edited. 56 tests.
 - 2026-12-24 M2: ballot checker removed; `/vote/` shows four marking bullets with one source line. Scratch-copy edit (d) passes with no raw id, and so do (a)–(e) applied together.
 - 2026-12-24 M2 done: calendar file, theme switch and audience jobs removed. `npm run check` green; `git diff origin/main -- tests/engine.test.mjs` empty; Count Lab lost one line. `check:browser` after the theme change: 15 pages OK, and breaking a dark colour in a scratch copy makes it fail.
+- 2026-12-24 M3: one `/about/` page; `CONTACT_EMAIL = null` in `src/layout.mjs`; funding, corrections and config data files gone. `npm run check` green (46 tests, 12 files); `_site/about/` holds one file; a scratch copy with `CONTACT_EMAIL` set also passes.
 
 ## Decisions
 <!-- Non-obvious choices made during the run, each with a one-line reason. -->
@@ -64,3 +65,6 @@ Every commit leaves `npm run check` green, so remove a feature together with its
 - The two poster rules in `data/ballot.json` are split into four entries, one per bullet, with their wording unchanged except that "and" clauses became sentences. The page then only loops over the data.
 - The "same way" line sits above the bullets as page copy, outside the sourced list, because the poster does not name the two seats.
 - A theme saved by an earlier visit stays in that browser's storage, unread and harmless. No clean-up script was added, because the point was to need no JavaScript.
+- The three M3 tasks went in as one commit: the page, footer and data files depend on each other, so splitting them would break `npm run check` in between.
+- All five corrections share one date, so "newest first" follows the order they were recorded. The bullets for North-West and North-East leave out the 93% and 97% figures, because a later correction withdrew them.
+- The table CSS went with the trust pages, which were its only users.
