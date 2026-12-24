@@ -16,6 +16,7 @@ export function aboutHtml(email = CONTACT_EMAIL) {
   const issues = `<a href="${OWNER}/ncd-election-hub/issues">GitHub issues page</a>`;
   return page({
     path: "about/index.html",
+    email,
     title: "About",
     description: "Who runs the NCD Election Hub, how it is paid for, where its facts come from, what it stores about you, and what it has corrected.",
     eyebrow: "About",

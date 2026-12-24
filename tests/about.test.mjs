@@ -26,7 +26,7 @@ test("about page: with a contact email, the footer and about page link to it", (
   const link = '<a href="mailto:errors@example.org">errors@example.org</a>';
   assert.ok(footer("index.html", "errors@example.org").includes(link));
   const html = aboutHtml("errors@example.org");
-  assert.ok(html.includes(link));
+  assert.equal(html.split(link).length - 1, 2, "contact section and footer");
   assert.doesNotMatch(html, /GitHub issues page/);
 });
 

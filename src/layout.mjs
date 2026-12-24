@@ -20,7 +20,7 @@ export function footer(path, email = CONTACT_EMAIL) {
 }
 
 /** A complete content page using the shared stylesheet. */
-export function page({ path, title, description, eyebrow, h1, lede, body }) {
+export function page({ path, title, description, eyebrow, h1, lede, body, email = CONTACT_EMAIL }) {
   const root = rel(path);
   return `<!doctype html>
 <html lang="en">
@@ -39,7 +39,7 @@ export function page({ path, title, description, eyebrow, h1, lede, body }) {
   ${lede ? `<p class="lede">${lede}</p>` : ""}
 ${body}
   <footer>
-    ${footer(path)}
+    ${footer(path, email)}
   </footer>
 </div>
 </body>
