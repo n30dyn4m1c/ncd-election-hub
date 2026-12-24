@@ -4,8 +4,8 @@
 export const INDEPENDENCE =
   'This site is independent. It is not the PNG Electoral Commission. For official enrolment, polling places and results, see <a href="https://pngec.gov.pg">pngec.gov.pg</a>.';
 
-/** The site's public contact address, or null until the owner supplies one. Never a placeholder. */
-export const CONTACT_EMAIL = null;
+/** The site's public contact address, supplied by the owner. Null leaves it out. Never a placeholder. */
+export const CONTACT_EMAIL = "neo@abidetech.dev";
 
 export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
