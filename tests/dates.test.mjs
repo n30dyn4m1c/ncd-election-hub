@@ -21,10 +21,8 @@ test("dates page: every date in data/ appears with its status and source", () =>
     assert.ok(item.includes(`Status: ${esc(STATUS_TEXT[x.status])}.`), `${x.id} status`);
     assert.ok(item.includes(`href="${esc(src.url)}"`), `${x.id} source`);
   }
-  assert.match(html, /data-job="when-where"/);
   assert.match(html, /does not list polling places yet/);
   assert.match(html, /href="https:\/\/pngec\.gov\.pg"/);
-  assert.match(html, /data-job="whats-changed"/);
   assert.match(pages.get("index.html"), /href="dates\/"/);
 });
 

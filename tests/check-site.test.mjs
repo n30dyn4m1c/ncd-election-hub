@@ -23,8 +23,8 @@ function site(files, withTrust = true) {
   return dir;
 }
 
-const errors = (dir, jobs = []) => {
-  try { return Object.values(checkSite(dir, { jobs })).flat().join("\n"); } finally { rmSync(dir, { recursive: true, force: true }); }
+const errors = (dir) => {
+  try { return Object.values(checkSite(dir)).flat().join("\n"); } finally { rmSync(dir, { recursive: true, force: true }); }
 };
 
 test("check-site: the built site passes", () => {
@@ -68,23 +68,4 @@ test("check-site: footer must link every trust page", () => {
   const e = errors(site({ "index.html": page({ foot: `<footer><p>${footer("index.html").split("</p>")[0]}</p></footer>` }) }, false));
   assert.match(e, /footer lacks a link to Funding/);
   assert.match(e, /footer lacks a link to Privacy/);
-});
-
-test("check-site: live jobs need their marker within two links of home", () => {
-  const jobs = [
-    { id: "near", status: "live", page: "a/" },
-    { id: "unmarked", status: "live", page: "about/" },
-    { id: "far", status: "live", page: "c/" },
-    { id: "later", status: "planned", subtask: "V9" },
-  ];
-  const e = errors(site({
-    "index.html": page({ body: '<a href="a/">a</a>' }),
-    "a/index.html": page({ path: "a/index.html", body: '<p data-job="near"></p><a href="../b/">b</a>' }),
-    "b/index.html": page({ path: "b/index.html", body: '<a href="../c/">c</a>' }),
-    "c/index.html": page({ path: "c/index.html", body: '<p data-job="far"></p>' }),
-  }), jobs);
-  assert.doesNotMatch(e, /^near:/m);
-  assert.match(e, /unmarked: about\/ has no data-job="unmarked" marker/);
-  assert.match(e, /far: c\/ is more than two links from home/);
-  assert.doesNotMatch(e, /later/);
 });

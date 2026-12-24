@@ -25,8 +25,8 @@ Every commit leaves `npm run check` green, so remove a feature together with its
 - [x] Verify: scratch-copy edit (d) passes and shows no raw id
 - [x] Calendar file out, with its copy on the dates page, seat pages and home
 - [x] Theme switch out, including the token in `src/home.html` and Count Lab; `check-browser.mjs` tests dark by emulation instead (scope 11)
-- [ ] Audience jobs out: `tests/jobs.json`, `data-job`, and the jobs code in `check-site.mjs`
-- [ ] Verify: `npm run check`; engine golden test unchanged
+- [x] Audience jobs out: `tests/jobs.json`, `data-job`, and the jobs code in `check-site.mjs`
+- [x] Verify: `npm run check`; engine golden test unchanged
 
 ### M3: One about page (scope 6–8)
 - [ ] `src/about.mjs` builds a single `/about/`; five corrections carried over as bullets
@@ -53,6 +53,7 @@ Every commit leaves `npm run check` green, so remove a feature together with its
 - 2026-12-24 M0: branch `claude/dazzling-franklin-27rez9`, fast-forwarded onto the unmerged spec commit from PR 11 so either can merge first. Baseline `npm run check`: 54 tests pass, 17 files built, 0.87 s, every area OK.
 - 2026-12-24 M1: tests no longer pin live data. Scratch-copy edits (a) polling moved, (b) final Regional result plus new North-West figures, (c) suburb entries split and (e) Motu-Koita changed each leave `npm run check` green with only `data/` edited. 56 tests.
 - 2026-12-24 M2: ballot checker removed; `/vote/` shows four marking bullets with one source line. Scratch-copy edit (d) passes with no raw id, and so do (a)–(e) applied together.
+- 2026-12-24 M2 done: calendar file, theme switch and audience jobs removed. `npm run check` green; `git diff origin/main -- tests/engine.test.mjs` empty; Count Lab lost one line. `check:browser` after the theme change: 15 pages OK, and breaking a dark colour in a scratch copy makes it fail.
 
 ## Decisions
 <!-- Non-obvious choices made during the run, each with a one-line reason. -->

@@ -16,7 +16,6 @@ test("seat pages: one page per seat, each with its name, sources, areas and 2022
     const html = pages.get(`seats/${s.id}/index.html`);
     assert.ok(html, s.id);
     assert.ok(html.includes(`<h1>${esc(s.name)}</h1>`), s.id);
-    assert.match(html, /data-job="seat-2022"/);
     for (const id of s.sources) assert.ok(html.includes(`href="${esc(d.sources.find((x) => x.id === id).url)}"`), `${s.id} → ${id}`);
     if (s.kind === "open") for (const p of d.places.filter((x) => x.seats.includes(s.id))) assert.ok(html.includes(`<b>${esc(p.name)}</b>`), `${s.id}: ${p.name}`);
     else assert.match(html, /whole of the National Capital District/);

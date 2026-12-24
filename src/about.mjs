@@ -70,7 +70,7 @@ function funding(data) {
     h1: "Who funds this site",
     lede: "Every payment the site receives from a candidate, campaign, sponsor or funder is listed here with the payer, the amount and what it paid for.",
     body: `
-  <section data-job="funding">
+  <section>
   <h2>Funding ledger</h2>
 ${ledger}
   </section>
@@ -96,7 +96,7 @@ function corrections(data) {
     h1: "Corrections",
     lede: "When the site gets something wrong, it fixes the mistake everywhere it appears and records the fix here.",
     body: `
-  <section data-job="corrections">
+  <section>
   <h2>Corrections log</h2>
 ${log}
   </section>

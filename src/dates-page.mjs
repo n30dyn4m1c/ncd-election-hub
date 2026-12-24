@@ -54,15 +54,11 @@ export function datesHtml(data, lang = "en") {
 ${items}
   </ul>
 
-  <section data-job="when-where">
   <h2>${t.whenWhereH}</h2>
 ${polling ? `  <p>${t.when(formatSpan(polling), statusShort(polling.status))}</p>\n` : ""}  <p>${t.where(esc(pngec.url), esc(pngec.title))}</p>
-  </section>
 
-  <section data-job="whats-changed">
   <h2>${t.changesH}</h2>
-${changeBody}
-  </section>`,
+${changeBody}`,
   });
 }
 

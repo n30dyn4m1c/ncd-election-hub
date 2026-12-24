@@ -104,9 +104,7 @@ ${list.length ? `    <ul class="places">\n${list.map(item).join("\n")}\n    </ul
     <input id="placeQ" type="search" autocomplete="off" spellcheck="false">
     <p id="placeCount" aria-live="polite" data-shown="${esc(t.shown("{n}", "{t}"))}" data-none="${esc(t.none)}"></p>
   </div>
-  <div data-job="which-seat">
 ${groups.join("\n")}
-  </div>
 
   <h2>${t.keyH}</h2>
   <ul>

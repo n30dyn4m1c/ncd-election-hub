@@ -16,7 +16,6 @@ test("place lookup: Count Lab groupings are never more than derived", () => {
 test("place lookup: the page renders every place with its confidence, grouped by seat", () => {
   const d = data();
   const html = renderPages().get("vote/which-seat/index.html");
-  assert.match(html, /data-job="which-seat"/);
   const open = d.seats.filter((s) => s.kind === "open").map((s) => s.id);
   for (const p of d.places) {
     const items = html.split("<li ").filter((li) => li.startsWith(`data-id="${esc(p.id)}"`));

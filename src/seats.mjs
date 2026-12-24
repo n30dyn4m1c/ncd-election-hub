@@ -98,10 +98,8 @@ ${data.dates.map((d) => `    <li><b>${esc(d.label)}</b>: ${formatSpan(d)} (${STA
   </ul>
   <p><a href="../../dates/">${t.datesMore}</a></p>
 
-  <section data-job="seat-2022">
   <h2>${t.resultH}</h2>
 ${result}
-  </section>
 
   <h2>${t.candidatesH}</h2>
   <p>${t.candidates(noms ? formatSpan(noms) + ` (${STATUS_TEXT[noms.status].split(":")[0].toLowerCase()})` : "")}</p>
