@@ -43,7 +43,7 @@ Every commit leaves `npm run check` green, so remove a feature together with its
 - [x] `AGENTS.md`: remove outdated rules, add the "Data phase" section
 - [x] `README.md`: path table, commands, how-to notes, deploying section
 - [x] Remove CSS that only served deleted features
-- [ ] Full check: every SPECS.md "Definition of done" item up to the pull request
+- [x] Full check: every SPECS.md "Definition of done" item up to the pull request
 - [ ] Push and open a draft pull request with the file list, assumptions, corrections wording and open questions
 - [ ] Verify: CI shows `check` passed and `browser` skipped
 - [ ] Copy anything still open into the pull request, then delete `SPECS.md` and `TODO.md` in the last commit and push
@@ -57,6 +57,7 @@ Every commit leaves `npm run check` green, so remove a feature together with its
 - 2026-12-24 M3: one `/about/` page; `CONTACT_EMAIL = null` in `src/layout.mjs`; funding, corrections and config data files gone. `npm run check` green (46 tests, 12 files); `_site/about/` holds one file; a scratch copy with `CONTACT_EMAIL` set also passes.
 - 2026-12-24 M4: home has no Tools section; no page links to Count Lab; `deploy` needs only `check` and `browser` runs only on `workflow_dispatch` (parsed the YAML; CI run still to be seen). `npm run check` green, 47 tests.
 - 2026-12-24 M5: AGENTS.md and README.md updated, "Data phase" section added. A script comparing `site.css` classes with the built pages found none unused; the dead-reference search finds nothing.
+- 2026-12-24 Full check on `ce58215`: `npm run check` 47 pass in 0.80–0.93 s; edits (a)–(e), alone and together, green; `check:browser` 11 pages OK, exit 0; four Track B data files and the golden test unchanged against `origin/main`. Next: draft PR, CI, then delete this file.
 
 ## Decisions
 <!-- Non-obvious choices made during the run, each with a one-line reason. -->
