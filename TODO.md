@@ -3,8 +3,8 @@
 _Claude Code keeps this file updated. Read it first in every session, after SPECS.md and AGENTS.md._
 
 ## Status
-**Current milestone:** M0
-**Last updated:** 2026-12-24 (written, not started)
+**Current milestone:** M1
+**Last updated:** 2026-12-24 (in progress)
 **Blockers / questions for the owner:**
 - Contact email address. Build with `CONTACT_EMAIL = null`; the pull request stays a draft until the owner supplies it.
 
@@ -12,7 +12,7 @@ _Claude Code keeps this file updated. Read it first in every session, after SPEC
 Every commit leaves `npm run check` green, so remove a feature together with its validator branch, tests, CSS and copy.
 
 ### M0: Baseline
-- [ ] Set up the branch; run `npm run check`; log the test count, time and built files
+- [x] Set up the branch; run `npm run check`; log the test count, time and built files
 
 ### M1: Make data-only edits possible (scope 1)
 - [ ] `tests/build.test.mjs`, `tests/dates.test.mjs`: no expected live dates; use fixtures or values computed from the data
@@ -50,6 +50,7 @@ Every commit leaves `npm run check` green, so remove a feature together with its
 
 ## Progress log
 <!-- Append one short entry per work block: what was done, what was verified, what's next. Newest at the bottom. -->
+- 2026-12-24 M0: branch `claude/dazzling-franklin-27rez9`, fast-forwarded onto the unmerged spec commit from PR 11 so either can merge first. Baseline `npm run check`: 54 tests pass, 17 files built, 0.87 s, every area OK.
 
 ## Decisions
 <!-- Non-obvious choices made during the run, each with a one-line reason. -->
