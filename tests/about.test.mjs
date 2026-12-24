@@ -18,8 +18,6 @@ test("trust pages: every built page's footer links all five trust pages", () => 
   for (const [path, html] of renderPages()) {
     if (!path.endsWith(".html")) continue;
     for (const [href] of TRUST_LINKS) assert.ok(html.includes(`href="${rel(path)}${href}"`), `${path} → ${href}`);
-    assert.match(html, /id="themeBtn" hidden/, path);
-    assert.match(html, /localStorage\.getItem\("theme"\)/, path); // applied before first paint
   }
 });
 

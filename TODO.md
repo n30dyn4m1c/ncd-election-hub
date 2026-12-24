@@ -24,7 +24,7 @@ Every commit leaves `npm run check` green, so remove a feature together with its
 - [x] Ballot checker out; four sourced bullets on `/vote/`; enrolment rules render without a title; `/vote/` lede, meta description and home card no longer promise what makes a ballot informal
 - [x] Verify: scratch-copy edit (d) passes and shows no raw id
 - [x] Calendar file out, with its copy on the dates page, seat pages and home
-- [ ] Theme switch out, including the token in `src/home.html` and Count Lab; `check-browser.mjs` tests dark by emulation instead (scope 11)
+- [x] Theme switch out, including the token in `src/home.html` and Count Lab; `check-browser.mjs` tests dark by emulation instead (scope 11)
 - [ ] Audience jobs out: `tests/jobs.json`, `data-job`, and the jobs code in `check-site.mjs`
 - [ ] Verify: `npm run check`; engine golden test unchanged
 
@@ -62,3 +62,4 @@ Every commit leaves `npm run check` green, so remove a feature together with its
 - Tests share one small invented data set, `tests/fixture.mjs`, and set the values under test on top of it. Repeating a whole data set inside every test would be longer and no clearer.
 - The two poster rules in `data/ballot.json` are split into four entries, one per bullet, with their wording unchanged except that "and" clauses became sentences. The page then only loops over the data.
 - The "same way" line sits above the bullets as page copy, outside the sourced list, because the poster does not name the two seats.
+- A theme saved by an earlier visit stays in that browser's storage, unread and harmless. No clean-up script was added, because the point was to need no JavaScript.

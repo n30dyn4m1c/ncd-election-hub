@@ -160,9 +160,8 @@ function privacy(data) {
   <h2>What stays on your device</h2>
   <ul>
     <li>The <a href="../../count-lab/">count simulator</a> remembers your plan in this browser so it is there next time. It is never sent anywhere.</li>
-    <li>If you choose a light or dark theme, that choice is remembered in this browser.</li>
   </ul>
-  <p>Clearing your browser's site data removes both.</p>
+  <p>Clearing your browser's site data removes it.</p>
 
   <h2>Hosting</h2>
   <p>The site is hosted on GitHub Pages. Like any web host, GitHub may log the IP address of visitors for security. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>.</p>

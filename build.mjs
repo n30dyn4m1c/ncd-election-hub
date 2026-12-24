@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync, copyFileSync } from "no
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadData } from "./scripts/validate-data.mjs";
-import { INDEPENDENCE, THEME_HEAD, footer, esc } from "./src/layout.mjs";
+import { INDEPENDENCE, footer, esc } from "./src/layout.mjs";
 import { formatDate, formatSpan } from "./src/dates.mjs";
 import { aboutPages } from "./src/about.mjs";
 import { datesPages } from "./src/dates-page.mjs";
@@ -35,8 +35,6 @@ export function fill(template, data, file, path = "index.html") {
         return `<p>${INDEPENDENCE}</p>`;
       case "footer":
         return footer(path);
-      case "theme-head":
-        return THEME_HEAD;
       case "dates":
         if (arg === undefined) return dateSpans(data.dates, { withYear: true }, "    ");
         if (arg === "short") return dateSpans(data.dates, { withYear: false }, "      ");
