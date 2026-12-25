@@ -110,10 +110,10 @@
     "title": "The National: GE2027 dates",
     "url": "https://www.thenational.com.pg/electoral-commission-releases-election-dates/",
     "archive_url": null,
-    "retrieved": null,
+    "retrieved": "2026-12-25",
     "licence": null,
     "official": false,
-    "note": "Newspaper report. No official PNGEC timetable found yet (U1)."
+    "note": "Newspaper report, 20 February 2026, of a tentative schedule given by the acting electoral commissioner to a parliamentary committee. No official PNGEC timetable found yet."
   },
   {
     "id": "national-new-electorates",
@@ -206,5 +206,16 @@
     "licence": null,
     "official": false,
     "note": "The count simulator's own suggested groupings of suburbs by seat. Estimates, not an official boundary map."
+  },
+  {
+    "id": "national-motu-koita-wards",
+    "publisher": "The National",
+    "title": "The National: Motu-Koita using photo-roll registration",
+    "url": "https://www.thenational.com.pg/motu-koita-using-photo-roll-registration/",
+    "archive_url": null,
+    "retrieved": "2026-12-25",
+    "licence": null,
+    "official": false,
+    "note": "Newspaper report, 26 June 2026. Lists 14 wards for the new Motu-Koita electorate: Korobosea, Mahuru, Kirakira, Vabukori, Pari-Taota, Pari-Taurama, Baruni, Tatana, Araira, Elevala-Mirigini, Elevala-Lahara, Elevala-Laurabada, Poreporena-Lahara and Poreporena-Laurabada. EMTV (17 July 2026) lists the same wards except Poreporena-Lahara. Neither is a gazetted boundary. Napa Napa is not in either list."
   }
 ]
