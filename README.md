@@ -5,7 +5,7 @@ Papua New Guinea's 2027 general election.
 
 **Live site: <https://n30dyn4m1c.github.io/ncd-election-hub/>**
 
-Voters can check how to mark a 1-2-3 ballot, which seat their suburb or village
+Voters can check how to mark a 1-2-3 ballot, which seat their suburb or area
 is in, and the key election dates and how sure each one is. The site is not the PNG Electoral Commission, and it is not run by any
 party or candidate.
 
@@ -24,7 +24,7 @@ fact such as a polling date is written once and used everywhere.
 | `data/sources.json` | Every source: publisher, URL, retrieval date, official or not |
 | `data/dates.json` | Election dates, each with a status (`unconfirmed`, `announced`, `gazetted`, `changed`) and a source |
 | `data/seats.json` | The five seats, their boundary status, and the sources for any reported boundary change |
-| `data/places.json` | Suburbs and villages with their seat(s), a confidence (`official`, `derived`, `unconfirmed`) and a source. `official` needs an official source |
+| `data/places.json` | Suburbs and areas with their seat(s), a confidence (`official`, `derived`, `unconfirmed`) and a source. `official` needs an official source |
 | `data/ballot.json` | Ballot and enrolment rules. A rule stays `unconfirmed`, with no wording, until an official source backs it |
 | `build.mjs` | Builds `_site/` from `src/` and `data/` |
 | `scripts/validate-data.mjs` | Checks the data: shapes, that every source id resolves, and that only officially sourced dates leave `unconfirmed` |
