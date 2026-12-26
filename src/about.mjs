@@ -29,15 +29,16 @@ export function aboutHtml(email = CONTACT_EMAIL) {
   <p>The site is self-funded, takes no political advertising, and nobody can pay to change what it says.</p>
 
   <h2>Where the facts come from</h2>
-  <p>Dates and voting rules are shown as confirmed only when an official source backs them. Everything else is labelled, for example as unconfirmed, preliminary or an estimate.</p>
+  <p>Dates and voting rules are shown as confirmed only when an official source backs them. Everything else is labelled, for example as unconfirmed or an estimate.</p>
 
   <h2>Privacy</h2>
-  <p>The site has no accounts, no cookies and no analytics. Its count simulator saves your plan in your own browser and does not send it anywhere. The site is hosted on GitHub Pages, and GitHub may log visitors' IP addresses.</p>
+  <p>The site has no accounts, no cookies and no analytics. The site is hosted on GitHub Pages, and GitHub may log visitors' IP addresses.</p>
 
   <h2>Contact</h2>
   <p>${email ? `Email <a href="mailto:${esc(email)}">${esc(email)}</a>` : `Use the site's ${issues}, which is public and needs a free GitHub account,`} to ask a question or report a mistake. Say which page is wrong and, if you can, where the right information is published.</p>
 
   <h2>Corrections</h2>
+  <p>The count simulator these corrections mention is no longer published.</p>
   <ul>
 ${CORRECTIONS.map((c) => `    <li>${c}</li>`).join("\n")}
   </ul>`,

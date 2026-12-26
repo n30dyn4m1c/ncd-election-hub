@@ -1,32 +1,28 @@
 // The dates page (/dates/), built from data/dates.json.
-// Page copy is held in COPY by language so a Tok Pisin version can reuse the
-// structure later; only English is published.
 import { page, esc } from "./layout.mjs";
 import { formatSpan, formatDate, statusInline, STATUS_TEXT } from "./dates.mjs";
 
 const COPY = {
-  en: {
-    title: "Election dates",
-    description: "Key dates for the 2027 election in the five NCD seats, how sure each one is, where it comes from, and what has changed.",
-    eyebrow: "Dates",
-    h1: "Election dates",
-    lede: "Key dates for the 2027 election in the NCD, how sure each one is, and where it comes from. PNG election timetables can move, so check the label on each date.",
-    datesH: "Key dates",
-    status: "Status",
-    source: "Source",
-    changesH: "What has changed",
-    changesNone: "No changes recorded yet.",
-    changesNoneMore: "When an official date moves, the old and new dates will be listed here with the date of the change.",
-    changeLine: (label, was, now, on) => `<b>${label}</b>: was ${was}, now ${now}. ${on ? `Changed ${on}.` : "Date of the change not recorded."}`,
-    whenWhereH: "When and where do I vote",
-    when: (span, status) => `Polling in the NCD is listed for <b>${span}</b> (${status}).`,
-    where: (href, title) => `This site does not list polling places yet. For where to vote, check with the PNG Electoral Commission: <a href="${href}">${title}</a>.`,
-  },
+  title: "Election dates",
+  description: "Key dates for the 2027 election in the five NCD seats, how sure each one is, where it comes from, and what has changed.",
+  eyebrow: "Dates",
+  h1: "Election dates",
+  lede: "Key dates for the 2027 election in the NCD, how sure each one is, and where it comes from. PNG election timetables can move, so check the label on each date.",
+  datesH: "Key dates",
+  status: "Status",
+  source: "Source",
+  changesH: "What has changed",
+  changesNone: "No changes recorded yet.",
+  changesNoneMore: "When an official date moves, the old and new dates will be listed here with the date of the change.",
+  changeLine: (label, was, now, on) => `<b>${label}</b>: was ${was}, now ${now}. ${on ? `Changed ${on}.` : "Date of the change not recorded."}`,
+  whenWhereH: "When and where do I vote",
+  when: (span, status) => `Polling in the NCD is listed for <b>${span}</b> (${status}).`,
+  where: (href, title) => `This site does not list polling places yet. For where to vote, check with the PNG Electoral Commission: <a href="${href}">${title}</a>.`,
 };
 
 /** The dates page HTML. */
-export function datesHtml(data, lang = "en") {
-  const t = COPY[lang];
+export function datesHtml(data) {
+  const t = COPY;
   const src = new Map(data.sources.map((s) => [s.id, s]));
   const link = (id) => { const s = src.get(id); return `<a href="${esc(s.url)}">${esc(s.title)}</a>`; };
   const items = data.dates.map((d) => `    <li><b>${esc(d.label)}</b>: ${formatSpan(d)}<br>

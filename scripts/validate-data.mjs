@@ -7,7 +7,6 @@ import { fileURLToPath } from "node:url";
 export const DATE_STATUSES = ["unconfirmed", "announced", "gazetted", "changed"];
 export const BOUNDARY_STATUSES = ["unchanged", "changed", "pending"];
 export const SEAT_KINDS = ["open", "regional"];
-export const RESULT_STAGES = ["preliminary", "final"];
 export const RULE_STATUSES = ["confirmed", "unconfirmed"];
 export const RULE_GROUPS = ["marking", "formality", "enrolment"];
 export const PLACE_CONFIDENCE = ["official", "derived", "unconfirmed"];
@@ -34,7 +33,6 @@ function checkSources(sources, err) {
     seen.add(s.id);
     for (const k of ["publisher", "title"]) if (typeof s[k] !== "string" || !s[k]) err(`${at}: missing ${k}`);
     if (!isHttps(s.url)) err(`${at}: url must be https`);
-    if (s.archive_url !== null && !isHttps(s.archive_url)) err(`${at}: archive_url must be https or null`);
     if (s.retrieved !== null && !isIso(s.retrieved)) err(`${at}: retrieved must be YYYY-MM-DD or null`);
     if (typeof s.official !== "boolean") err(`${at}: official must be true or false`);
   });
@@ -80,28 +78,10 @@ function checkSeats(seats, byId, err) {
     for (const k of ["name", "blurb"]) if (typeof s[k] !== "string" || !s[k]) err(`${at}: missing ${k}`);
     if (!SEAT_KINDS.includes(s.kind)) err(`${at}: kind must be one of ${SEAT_KINDS.join(", ")}`);
     if (!BOUNDARY_STATUSES.includes(s.boundary_status)) err(`${at}: boundary_status must be one of ${BOUNDARY_STATUSES.join(", ")}`);
-    for (const k of ["enrolment", "official_candidate_count"])
-      if (s[k] !== null && !(Number.isInteger(s[k]) && s[k] >= 0)) err(`${at}: ${k} must be a whole number or null`);
-    if (!Array.isArray(s.sources) || !s.sources.length) err(`${at}: needs at least one source`);
+    if (!Array.isArray(s.sources)) err(`${at}: sources must be an array`);
+    else if (!s.sources.length && s.boundary_status !== "unchanged") err(`${at}: boundary_status "${s.boundary_status}" needs at least one source`);
     else for (const id of s.sources) if (!byId.has(id)) err(`${at}: source "${id}" does not resolve`);
-    checkResult(s.result_2022, `${at}: result_2022`, byId, err);
   });
-}
-
-/** A seat's 2022 summary: null for a new seat, else a source and figures that are each null until checked against it. */
-function checkResult(r, at, byId, err) {
-  if (r === null) return;
-  if (!r || typeof r !== "object" || Array.isArray(r)) return err(`${at} must be an object or null`);
-  if (!byId.has(r.source)) err(`${at}: source "${r.source}" does not resolve`);
-  const figures = ["ballots_cast", "informal_pct", "field_size", "leader_first_prefs"];
-  for (const k of ["ballots_cast", "field_size", "leader_first_prefs"])
-    if (r[k] !== null && !(Number.isInteger(r[k]) && r[k] >= 0)) err(`${at}: ${k} must be a whole number or null`);
-  if (r.informal_pct !== null && !(typeof r.informal_pct === "number" && r.informal_pct >= 0 && r.informal_pct <= 100)) err(`${at}: informal_pct must be a percentage or null`);
-  const any = figures.some((k) => r[k] !== null);
-  if (any && !RESULT_STAGES.includes(r.stage)) err(`${at}: figures need a stage (${RESULT_STAGES.join(" or ")})`);
-  if (!any && r.stage !== null) err(`${at}: stage must be null when no figures are recorded`);
-  if (any ? !isIso(r.as_of) : r.as_of !== null) err(`${at}: as_of must be the date the figures were last updated, or null with no figures`);
-  if (any && byId.has(r.source) && !byId.get(r.source).retrieved) err(`${at}: source "${r.source}" needs a retrieved date before its figures are used`);
 }
 
 function checkPlaces(places, byId, seatIds, err) {

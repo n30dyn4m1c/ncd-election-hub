@@ -1,7 +1,7 @@
 // Shared page furniture: relative paths, footer, and the
 // wrapper for generated content pages.
 
-export const INDEPENDENCE =
+const INDEPENDENCE =
   'This site is independent. It is not the PNG Electoral Commission. For official enrolment, polling places and results, see <a href="https://pngec.gov.pg">pngec.gov.pg</a>.';
 
 /** The site's public contact address, supplied by the owner. Null leaves it out. Never a placeholder. */

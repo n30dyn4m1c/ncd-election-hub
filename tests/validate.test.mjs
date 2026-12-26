@@ -38,6 +38,22 @@ test("data validation: source ids must resolve", () => {
   assert.match(e, /source "missing" does not resolve/);
 });
 
+test("data validation: a seat needs a source only when its boundaries are changed or pending", () => {
+  const d = fixture();
+  d.seats[1].sources = [];
+  for (const status of ["changed", "pending"]) {
+    d.seats[1].boundary_status = status;
+    assert.match(validate(d).seats.join("\n"), new RegExp(`"${status}" needs at least one source`));
+  }
+  d.seats[1].sources = ["news"];
+  assert.deepEqual(validate(d).seats, []);
+  d.seats[1].boundary_status = "unchanged";
+  d.seats[1].sources = [];
+  assert.deepEqual(validate(d).seats, []);
+  delete d.seats[1].sources;
+  assert.match(validate(d).seats.join("\n"), /sources must be an array/);
+});
+
 test("data validation: a changed date must keep its previous value", () => {
   const d = fixture();
   d.dates[2].source = "official";
@@ -82,23 +98,6 @@ test("data validation: a place is official only with an official source", () => 
   assert.match(validate(d).places.join("\n"), /needs an official source/);
   d.places[0].source = "pngec-home";
   assert.deepEqual(validate(d).places, []);
-});
-
-test("data validation: 2022 figures need a stage, a date and a retrieved source", () => {
-  const d = fixture();
-  const east = d.seats[1]; // no 2022 figures recorded
-  east.result_2022.ballots_cast = 1000; // figures with no stage or date, from an unretrieved source
-  let e = validate(d).seats.join("\n");
-  for (const re of [/figures need a stage/, /as_of must be/, /needs a retrieved date/]) assert.match(e, re);
-  east.result_2022.stage = "final";
-  east.result_2022.as_of = "2022-08-01";
-  d.sources.find((s) => s.id === east.result_2022.source).retrieved = "2026-12-20";
-  assert.deepEqual(validate(d).seats, []);
-  east.result_2022.informal_pct = 140;
-  east.result_2022.field_size = 2.5;
-  east.result_2022.source = "nope";
-  e = validate(d).seats.join("\n");
-  for (const re of [/informal_pct must be a percentage/, /field_size must be a whole number/, /source "nope" does not resolve/]) assert.match(e, re);
 });
 
 test("data validation: a ballot rule is confirmed only with an official source and its text", () => {

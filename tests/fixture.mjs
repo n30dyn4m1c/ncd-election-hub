@@ -1,9 +1,9 @@
 // A small made-up data set for tests about rendering and validation, so they
 // never depend on what data/ says today. Every value here is invented except
 // the pngec-home source, which the pages look up by id.
-const source = (id, official, extra) => ({ id, publisher: `Publisher ${id}`, title: `Title ${id}`, url: `https://${id}.example/page`, archive_url: null, retrieved: null, licence: null, official, ...extra });
+const source = (id, official, extra) => ({ id, publisher: `Publisher ${id}`, title: `Title ${id}`, url: `https://${id}.example/page`, retrieved: null, official, ...extra });
 const date = (id, label, start, end) => ({ id, label, start, end, status: "unconfirmed", source: "news", previous: null });
-const seat = (id, name, extra) => ({ id, name, kind: "open", blurb: `Blurb ${id}.`, boundary_status: "unchanged", enrolment: null, official_candidate_count: null, sources: ["news"], result_2022: { source: "official", stage: null, as_of: null, ballots_cast: null, informal_pct: null, field_size: null, leader_first_prefs: null }, ...extra });
+const seat = (id, name, extra) => ({ id, name, kind: "open", blurb: `Blurb ${id}.`, boundary_status: "unchanged", sources: [], ...extra });
 const place = (id, name, aliases, seats) => ({ id, name, aliases, seats, confidence: "derived", source: "news" });
 
 export const fixture = () => ({
