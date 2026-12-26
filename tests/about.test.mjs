@@ -6,7 +6,7 @@ import { renderPages } from "../build.mjs";
 
 test("about page: relative root prefixes", () => {
   assert.equal(rel("index.html"), "");
-  assert.equal(rel("count-lab/index.html"), "../");
+  assert.equal(rel("vote/index.html"), "../");
   assert.equal(rel("vote/which-seat/index.html"), "../../");
 });
 

@@ -5,10 +5,7 @@
     "kind": "regional",
     "blurb": "Every NCD voter also votes for the Regional seat.",
     "boundary_status": "unchanged",
-    "enrolment": null,
-    "official_candidate_count": null,
-    "sources": ["pngec-2022-reg", "national-reg-final", "pngec-2022-reg-mirror"],
-    "result_2022": { "source": "pngec-2022-reg", "stage": null, "as_of": null, "ballots_cast": null, "informal_pct": null, "field_size": null, "leader_first_prefs": null }
+    "sources": []
   },
   {
     "id": "nw",
@@ -16,10 +13,7 @@
     "kind": "open",
     "blurb": "Open electorate.",
     "boundary_status": "changed",
-    "enrolment": null,
-    "official_candidate_count": null,
-    "sources": ["pngec-2022-nw", "national-new-electorates"],
-    "result_2022": { "source": "pngec-2022-nw", "stage": "preliminary", "as_of": "2022-08-07", "ballots_cast": 63359, "informal_pct": 4.52, "field_size": 27, "leader_first_prefs": 16106 }
+    "sources": ["national-new-electorates"]
   },
   {
     "id": "ne",
@@ -27,10 +21,7 @@
     "kind": "open",
     "blurb": "Open electorate.",
     "boundary_status": "unchanged",
-    "enrolment": null,
-    "official_candidate_count": null,
-    "sources": ["pngec-2022-ne", "pngec-2022-ne-mirror"],
-    "result_2022": { "source": "pngec-2022-ne-mirror", "stage": "preliminary", "as_of": "2022-08-06", "ballots_cast": 102602, "informal_pct": 2.93, "field_size": 76, "leader_first_prefs": 10391 }
+    "sources": []
   },
   {
     "id": "south",
@@ -38,10 +29,7 @@
     "kind": "open",
     "blurb": "Open electorate.",
     "boundary_status": "unchanged",
-    "enrolment": null,
-    "official_candidate_count": null,
-    "sources": ["pngec-2022-south", "pngec-2022-south-mirror"],
-    "result_2022": { "source": "pngec-2022-south-mirror", "stage": "preliminary", "as_of": "2022-07-28", "ballots_cast": 50658, "informal_pct": 7.98, "field_size": 8, "leader_first_prefs": 28111 }
+    "sources": []
   },
   {
     "id": "mk",
@@ -49,9 +37,6 @@
     "kind": "open",
     "blurb": "New Open electorate for 2027, split from North-West.",
     "boundary_status": "pending",
-    "enrolment": null,
-    "official_candidate_count": null,
-    "sources": ["national-new-electorates", "national-motu-koita-wards"],
-    "result_2022": null
+    "sources": ["national-new-electorates", "national-motu-koita-wards"]
   }
 ]

@@ -1,13 +1,13 @@
-# Checks every push and pull request. Pushes to main that pass are built
-# into _site/ and published to GitHub Pages. The browser check runs only when
-# started by hand (Actions → Check and deploy → Run workflow).
+# Checks every pull request and every push to main. Pushes to main that pass
+# are built into _site/ and published to GitHub Pages. The browser check is
+# not run here: run `npm run check:browser` locally.
 # Enable once under Settings → Pages → Source: GitHub Actions.
 name: Check and deploy
 
 on:
   push:
+    branches: [main]
   pull_request:
-  workflow_dispatch:
 
 permissions:
   contents: read
@@ -22,21 +22,6 @@ jobs:
           node-version: 22
       # Validates data/, runs the tests, builds _site/ and checks every page.
       - run: npm run check
-
-  browser:
-    if: github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npx playwright install --with-deps chromium
-      # Every page at 360 px: no errors, no third-party requests, no sideways
-      # scroll, lang set, independence footer, works without JS, axe clean.
-      - run: npm run check:browser
 
   deploy:
     needs: check

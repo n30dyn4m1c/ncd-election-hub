@@ -4,9 +4,7 @@
     "publisher": "PNG Electoral Commission",
     "title": "PNG Electoral Commission",
     "url": "https://pngec.gov.pg",
-    "archive_url": null,
     "retrieved": null,
-    "licence": null,
     "official": true
   },
   {
@@ -14,104 +12,16 @@
     "publisher": "PNG Electoral Commission",
     "title": "PNGEC: Limited Preferential Voting poster (2005)",
     "url": "https://aceproject.org/ero-en/regions/pacific/PG/Papua_new_guinea%20A4.pdf/view",
-    "archive_url": null,
     "retrieved": "2026-12-20",
-    "licence": null,
     "official": true,
     "note": "Voter poster produced by the PNG Electoral Commission (ACE: \"This poster produced by the Electoral Commission of Papua New Guinea clarifies to voters how to mark a ballot under the Limited Preferential Voting (LPV) System\"), hosted by the ACE Electoral Knowledge Network. The PDF was created in October 2005. Marked official by the owner (2026-12-21) because PNGEC produced it, although the host is not a government site. It does not say what makes a ballot informal."
-  },
-  {
-    "id": "pngec-2022-south",
-    "publisher": "PNG Electoral Commission",
-    "title": "PNGEC: Moresby South Open 2022",
-    "url": "https://results.pngec.gov.pg/57/Election-57.html",
-    "archive_url": null,
-    "retrieved": null,
-    "licence": null,
-    "official": true
-  },
-  {
-    "id": "pngec-2022-nw",
-    "publisher": "PNG Electoral Commission (mirror)",
-    "title": "PNGEC: Moresby North-West Open 2022",
-    "url": "https://results.pngec.picl.co.uk/58/Election-58.html",
-    "archive_url": null,
-    "retrieved": "2026-12-20",
-    "licence": null,
-    "official": false,
-    "note": "Hosted on a non-government domain. The page is headed \"2022 National Election - Preliminary Results\", says \"These results are not final\" and was last updated 7 Aug 2022. Replace with a results.pngec.gov.pg copy in U3. Its first-preference table's caption says 93.06% of polling teams, an estimate it says is lower where ballot boxes were combined; the table's formal and informal totals equal all 63,359 ballots cast."
-  },
-  {
-    "id": "pngec-2022-ne",
-    "publisher": "PNG Electoral Commission",
-    "title": "PNGEC: Moresby North-East Open 2022",
-    "url": "https://results.pngec.gov.pg/56/Election-56.html",
-    "archive_url": null,
-    "retrieved": null,
-    "licence": null,
-    "official": true
-  },
-  {
-    "id": "pngec-2022-reg",
-    "publisher": "PNG Electoral Commission",
-    "title": "PNGEC: NCD Regional 2022 (North-East #1 votes)",
-    "url": "https://results.pngec.gov.pg/113/District-1-56.html",
-    "archive_url": null,
-    "retrieved": null,
-    "licence": null,
-    "official": true
-  },
-  {
-    "id": "pngec-2022-ne-mirror",
-    "publisher": "PNG Electoral Commission (mirror)",
-    "title": "PNGEC: Moresby North-East Open 2022 (mirror)",
-    "url": "https://results.pngec.picl.co.uk/56/Election-56.html",
-    "archive_url": null,
-    "retrieved": "2026-12-20",
-    "licence": null,
-    "official": false,
-    "note": "Unofficial copy of PNGEC's 2022 results site, hosted on a non-government domain. The page is headed \"2022 National Election - Preliminary Results\", says \"These results are not final\" and was last updated 6 Aug 2022. Its first-preference table's caption says 96.52% of polling teams, an estimate it says is lower where ballot boxes were combined; the table's formal and informal totals equal all 102,602 ballots cast. The summary shows 31 elimination rounds."
-  },
-  {
-    "id": "pngec-2022-south-mirror",
-    "publisher": "PNG Electoral Commission (mirror)",
-    "title": "PNGEC: Moresby South Open 2022 (mirror)",
-    "url": "https://results.pngec.picl.co.uk/57/Election-57.html",
-    "archive_url": null,
-    "retrieved": "2026-12-20",
-    "licence": null,
-    "official": false,
-    "note": "Unofficial copy of PNGEC's 2022 results site, hosted on a non-government domain. The page is headed \"2022 National Election - Preliminary Results\", says \"These results are not final\" and was last updated 28 Jul 2022. The count concluded after first preferences, with the winner shown as declared."
-  },
-  {
-    "id": "pngec-2022-reg-mirror",
-    "publisher": "PNG Electoral Commission (mirror)",
-    "title": "PNGEC: NCD Regional 2022 (mirror)",
-    "url": "https://results.pngec.picl.co.uk/113/Election-113.html",
-    "archive_url": null,
-    "retrieved": "2026-12-20",
-    "licence": null,
-    "official": false,
-    "note": "Unofficial copy of PNGEC's 2022 results site, hosted on a non-government domain. The page is headed \"2022 National Election - Preliminary Results\", says \"These results are not final\" and was last updated 5 Aug 2022. A partial count: \"Estimated % Counted: 58.12%\". Not used for the 2022 summary."
-  },
-  {
-    "id": "national-reg-final",
-    "publisher": "The National",
-    "title": "The National: NCD Regional final count",
-    "url": "https://www.thenational.com.pg/after-five-months-parkop-declared-winner/",
-    "archive_url": null,
-    "retrieved": null,
-    "licence": null,
-    "official": false
   },
   {
     "id": "national-ge2027-dates",
     "publisher": "The National",
     "title": "The National: GE2027 dates",
     "url": "https://www.thenational.com.pg/electoral-commission-releases-election-dates/",
-    "archive_url": null,
     "retrieved": "2026-12-25",
-    "licence": null,
     "official": false,
     "note": "Newspaper report, 20 February 2026, of a tentative schedule given by the acting electoral commissioner to a parliamentary committee. No official PNGEC timetable found yet."
   },
@@ -120,101 +30,24 @@
     "publisher": "The National",
     "title": "The National: New electorates for GE27",
     "url": "https://www.thenational.com.pg/six-new-electorates-prepare-for-polls-in-ge27/",
-    "archive_url": null,
     "retrieved": null,
-    "licence": null,
-    "official": false
-  },
-  {
-    "id": "datareportal-2025",
-    "publisher": "DataReportal",
-    "title": "DataReportal: Digital 2025 Papua New Guinea",
-    "url": "https://datareportal.com/reports/digital-2025-papua-new-guinea",
-    "archive_url": null,
-    "retrieved": null,
-    "licence": null,
-    "official": false
-  },
-  {
-    "id": "wikipedia-ncd-census",
-    "publisher": "Wikipedia",
-    "title": "Wikipedia: NCD 2024 census population",
-    "url": "https://en.wikipedia.org/wiki/National_Capital_District_(Papua_New_Guinea)",
-    "archive_url": null,
-    "retrieved": null,
-    "licence": "CC BY-SA 4.0",
-    "official": false,
-    "note": "Stand-in. Replace with the National Statistical Office release (F4/U1); nso.gov.pg was unreachable when this file was made."
-  },
-  {
-    "id": "national-census-question",
-    "publisher": "The National",
-    "title": "The National: Census 2024 results under question",
-    "url": "https://www.thenational.com.pg/census-2024-results-under-question/",
-    "archive_url": null,
-    "retrieved": null,
-    "licence": null,
-    "official": false
-  },
-  {
-    "id": "nbc-mka-2025-count",
-    "publisher": "NBC PNG",
-    "title": "NBC: Motu Koita Assembly 2025 chairman count",
-    "url": "https://www.nbc.com.pg/post/24096/motu-koita-womens-representatives-confirmed-chairman-eliminations-underway",
-    "archive_url": null,
-    "retrieved": null,
-    "licence": null,
-    "official": false
-  },
-  {
-    "id": "nbc-mka-2025-winner",
-    "publisher": "NBC PNG",
-    "title": "NBC: Wavik is the new MKA chairman",
-    "url": "https://www.nbc.com.pg/post/24113/wavik-is-the-new-mka-chairman",
-    "archive_url": null,
-    "retrieved": null,
-    "licence": null,
-    "official": false
-  },
-  {
-    "id": "apr-2022-roll",
-    "publisher": "Asia Pacific Report",
-    "title": "Asia Pacific Report: Missing names on the 2022 roll",
-    "url": "https://asiapacificreport.nz/2022/07/05/papua-new-guinea-goes-to-the-polls-amid-controversy-over-missing-names/",
-    "archive_url": null,
-    "retrieved": null,
-    "licence": null,
-    "official": false
-  },
-  {
-    "id": "devpolicy-dp101",
-    "publisher": "Development Policy Centre, ANU",
-    "title": "Devpolicy: What has LPV changed in PNG?",
-    "url": "https://devpolicy.org/publications/discussion_papers/DP101-What-has-limited-preferential-voting-changed-in-PNG-May-2022.pdf",
-    "archive_url": null,
-    "retrieved": null,
-    "licence": null,
     "official": false
   },
   {
     "id": "count-lab-areas",
     "publisher": "NCD Election Hub",
     "title": "Moresby Count Lab: suburb groupings (estimates)",
-    "url": "https://github.com/n30dyn4m1c/ncd-election-hub/blob/main/src/count-lab/index.html",
-    "archive_url": null,
+    "url": "https://github.com/n30dyn4m1c/ncd-election-hub/blob/18c17163d05a03c56dabe8fcb9672bd3956606a0/src/count-lab/index.html",
     "retrieved": "2026-12-20",
-    "licence": null,
     "official": false,
-    "note": "The count simulator's own suggested groupings of suburbs by seat. Estimates, not an official boundary map."
+    "note": "Suggested groupings of suburbs by seat from this site's count simulator, which is no longer published; the link is to its last version. Estimates, not an official boundary map."
   },
   {
     "id": "national-motu-koita-wards",
     "publisher": "The National",
     "title": "The National: Motu-Koita using photo-roll registration",
     "url": "https://www.thenational.com.pg/motu-koita-using-photo-roll-registration/",
-    "archive_url": null,
     "retrieved": "2026-12-25",
-    "licence": null,
     "official": false,
     "note": "Newspaper report, 26 June 2026. Lists 14 wards for the new Motu-Koita electorate: Korobosea, Mahuru, Kirakira, Vabukori, Pari-Taota, Pari-Taurama, Baruni, Tatana, Araira, Elevala-Mirigini, Elevala-Lahara, Elevala-Laurabada, Poreporena-Lahara and Poreporena-Laurabada. EMTV (17 July 2026) lists the same wards except Poreporena-Lahara. Neither is a gazetted boundary. Napa Napa is not in either list."
   }

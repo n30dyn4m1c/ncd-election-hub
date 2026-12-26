@@ -7,9 +7,8 @@ import { fileURLToPath } from "node:url";
 
 /** Hosts a page may load resources (scripts, styles, fonts, images, frames) from. Links to sources are fine anywhere. */
 export const RESOURCE_HOSTS = [];
-/** Gzip budgets in bytes. Tools are interactive pages with an inline engine. */
-export const BUDGET = { content: 30 * 1024, tool: 150 * 1024 };
-const TOOL_PREFIXES = ["count-lab/", "tools/"];
+/** Gzip budget in bytes for each HTML, CSS and JS file. */
+export const BUDGET = 30 * 1024;
 export const INDEPENDENCE_TEXT = "This site is independent. It is not the PNG Electoral Commission.";
 
 function walk(dir, base = dir) {
@@ -105,8 +104,7 @@ export function checkSite(dir) {
   // budget: gzip size per HTML/CSS/JS file
   for (const f of files.filter((f) => /\.(html|css|js|mjs)$/.test(f))) {
     const size = gzipSync(readFileSync(join(dir, f))).length;
-    const kind = TOOL_PREFIXES.some((p) => f.startsWith(p)) ? "tool" : "content";
-    if (size > BUDGET[kind]) out.budget.push(`${f}: ${size} bytes gzipped, over the ${kind} budget of ${BUDGET[kind]}`);
+    if (size > BUDGET) out.budget.push(`${f}: ${size} bytes gzipped, over the budget of ${BUDGET}`);
   }
   return out;
 }

@@ -56,9 +56,9 @@ test("check-site: flags third-party resources but not source links", () => {
   assert.doesNotMatch(e, /fonts\.google\.com/);
 });
 
-test("check-site: enforces the content gzip budget", () => {
+test("check-site: enforces the gzip budget", () => {
   const noise = Array.from({ length: 60000 }, (_, i) => ((i * 2654435761) >>> 0).toString(36)).join(" ");
-  assert.match(errors(site({ "index.html": page({ body: `<p>${noise}</p>` }) })), /over the content budget/);
+  assert.match(errors(site({ "index.html": page({ body: `<p>${noise}</p>` }) })), /over the budget/);
 });
 
 test("check-site: footer must link the about page", () => {

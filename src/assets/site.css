@@ -22,7 +22,7 @@ footer p{color:var(--muted);font-size:13px}
 .crumb{font-size:13.5px;margin-bottom:18px}
 .crumb a{color:var(--ink2)}
 .lede{font-size:17px;color:var(--ink2)}
-ul,ol{max-width:66ch;color:var(--ink2);padding-left:22px}
+ul{max-width:66ch;color:var(--ink2);padding-left:22px}
 li{margin:0 0 8px}
 li b{color:var(--ink)}
 .rules li::marker{font-family:ui-monospace,Menlo,monospace;color:var(--accent)}
@@ -37,7 +37,6 @@ li b{color:var(--ink)}
 .filter label{display:block;font-weight:600;color:var(--ink);margin-bottom:4px}
 .filter input{font:inherit;width:100%;max-width:28em;padding:8px 10px;border:1px solid var(--muted);border-radius:4px;background:var(--surface);color:var(--ink)}
 [hidden]{display:none!important}
-.pending{margin:18px 0}
 @media print{
   :root{--bg:#fff;--surface:#fff;--ink:#000;--ink2:#000;--muted:#333;--line:#999}
   body{font-size:12pt}

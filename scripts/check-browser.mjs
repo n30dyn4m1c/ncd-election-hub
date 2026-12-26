@@ -5,7 +5,6 @@
 //   lang      the <html lang> value
 //   indep     whether the footer carries the independence statement
 //   nojs      with JavaScript off: the h1 shows and nothing scrolls sideways
-//             (required for content pages; reported only for tools)
 //   axe       serious or critical axe-core violations (must be none), light and dark
 // Usage: node scripts/check-browser.mjs _site
 import { createServer } from "node:http";
@@ -19,7 +18,6 @@ const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
 const axeSource = readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
 
-const TOOL_PREFIXES = ["count-lab/", "tools/"];
 const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".mjs": "text/javascript", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png" };
 
 function walk(dir, base = dir) {
@@ -99,7 +97,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   try {
     for (const p of pages) {
       const path = "/" + p.replace(/(^|\/)index\.html$/, "$1");
-      const tool = TOOL_PREFIXES.some((t) => p.startsWith(t));
       const on = await inspect(browser, base + p.replace(/(^|\/)index\.html$/, "$1"), true);
       const off = await inspect(browser, base + p.replace(/(^|\/)index\.html$/, "$1"), false);
       const axeDark = await darkAxe(browser, base + p.replace(/(^|\/)index\.html$/, "$1"));
@@ -107,7 +104,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       const fmt = (list, mode) => list.map((v) => `${mode} ${v.impact} ${v.id} x${v.nodes}: ${v.help}`);
       const axe = [...fmt(on.axe, "light"), ...fmt(axeDark, "dark")];
       const report = { path, errs: on.errs, external: on.external, overflow: on.overflow, lang: on.lang, indep: on.indep, nojs, axe };
-      const bad = on.errs.length || on.external.length || on.overflow || !on.lang || !on.indep || axe.length || (!tool && nojs !== "OK");
+      const bad = on.errs.length || on.external.length || on.overflow || !on.lang || !on.indep || axe.length || nojs !== "OK";
       if (bad) failed = true;
       console.log(`${bad ? "FAIL" : "OK  "} ${JSON.stringify(report)}`);
     }
