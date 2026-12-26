@@ -6,7 +6,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadData } from "./scripts/validate-data.mjs";
 import { footer, esc } from "./src/layout.mjs";
-import { formatSpan, statusShort } from "./src/dates.mjs";
+import { formatSpan, statusShort, statusInline } from "./src/dates.mjs";
 import { aboutHtml } from "./src/about.mjs";
 import { datesPages } from "./src/dates-page.mjs";
 import { votePages } from "./src/vote.mjs";
@@ -22,6 +22,12 @@ const seatCard = (s) => {
   return `    <a class="card tool" href="vote/which-seat/#seat-${esc(s.id)}"><h3>${esc(s.name)}</h3><p>${esc(s.blurb)}</p>${tag}</a>`;
 };
 
+/** When candidates will be listed, with the nominations date and how sure it is when there is one. */
+const candidatesNote = (dates) => {
+  const noms = dates.find((d) => d.id === "nominations");
+  return `<p>Candidates are not listed yet. ${noms ? `Nominations are due ${formatSpan(noms)} (${statusInline(noms.status)}). ` : ""}This site will list candidates once the PNG Electoral Commission publishes them, in ballot order once that is set.</p>`;
+};
+
 /** Fill {{@token}} placeholders. Throws on any token it does not know. */
 export function fill(template, data, file, path = "index.html") {
   return template.replace(/\{\{@([^}]*)\}\}/g, (_, token) => {
@@ -32,6 +38,8 @@ export function fill(template, data, file, path = "index.html") {
         return data.dates.map(dateSpan).join("\n");
       case "seats":
         return data.seats.map(seatCard).join("\n");
+      case "candidates":
+        return candidatesNote(data.dates);
     }
     throw new Error(`${file}: unknown token {{@${token}}}`);
   });

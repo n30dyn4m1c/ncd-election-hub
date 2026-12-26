@@ -2,6 +2,10 @@
 
 Static voter-information site for the five National Capital District (Port Moresby) seats in PNG's 2027 election. `build.mjs` fills `src/` templates from `data/*.json` into `_site/`, which GitHub Pages serves. The site is public and makes a credibility promise (at `/about/`), so correctness of facts and sources matters more than features.
 
+## Aim
+
+A free, neutral voter guide for NCD voters on their phones: know your seat, who is standing in it, and how to vote. Agreed by the owner on 2026-12-26. Candidates are added once PNGEC publishes them. The site is not a tool for campaigns.
+
 ## Commands
 
 ```bash
@@ -28,7 +32,7 @@ There is no linter, formatter or typecheck. Match the surrounding style: ES modu
 ## Architecture
 
 - `build.mjs`: `fill()` handles tokens; `renderPages()` lists **every output file explicitly**. A new page or asset is not built until you add it there (or return it from a generator like `votePages`).
-- Tokens: `{{@footer}}`, `{{@dates}}`, `{{@seats}}`. An unknown token throws; that is intended. Add new tokens in the `fill()` switch, with a test in `tests/build.test.mjs`.
+- Tokens: `{{@footer}}`, `{{@dates}}`, `{{@seats}}`, `{{@candidates}}`. An unknown token throws; that is intended. Add new tokens in the `fill()` switch, with a test in `tests/build.test.mjs`.
 - Two page styles:
   - One hand-written HTML template (`src/home.html`) that uses tokens.
   - Generated pages (`src/about.mjs`, `src/dates-page.mjs`, `src/vote.mjs`) built with `page({...})` from `src/layout.mjs`. Prefer this for new content pages.
@@ -51,7 +55,7 @@ Change only `data/*.json` and the corrections in `src/about.mjs` until both are 
 - **Watchlist:** bring back seat pages when PNGEC publishes candidate lists. Bring back Count Lab only if two real people ask for it. Both are in git history at `18c1716`.
 - Dates stay `unconfirmed` until an official source backs them. News reports conflict on polling starting 19 or 26 June 2027.
 - Motu-Koita stays `pending` until gazetted.
-- Keep the `polling` date id: the dates page uses it.
+- Keep the `polling` and `nominations` date ids: the dates page and the home page use them.
 
 ## Verification before finishing
 

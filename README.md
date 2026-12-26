@@ -33,7 +33,7 @@ fact such as a polling date is written once and used everywhere.
 | `tests/` | `node:test` suites. `tests/fixture.mjs` is invented data for tests, so editing `data/` never breaks them |
 
 Pages use `{{@token}}` placeholders that the build fills from `data/`, for
-example `{{@dates}}`, `{{@seats}}` and `{{@footer}}`. An unknown token fails
+example `{{@dates}}`, `{{@seats}}`, `{{@candidates}}` and `{{@footer}}`. An unknown token fails
 the build.
 
 ## Working on it

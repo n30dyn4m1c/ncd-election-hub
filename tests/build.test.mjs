@@ -49,3 +49,12 @@ test("build: every home seat card lands on an id that exists on the which-seat p
   assert.deepEqual(targets, data.seats.map((s) => `seat-${s.id}`));
   for (const id of targets) assert.equal(pages.get("vote/which-seat/index.html").split(` id="${id}"`).length - 1, 1, id);
 });
+
+test("build: home says candidates are not listed yet, with the nominations date when there is one", () => {
+  const d = fixture();
+  d.dates[0].status = "announced";
+  assert.match(fill("{{@candidates}}", d, "t.html"), /Candidates are not listed yet\. Nominations are due 3 Mar – 10 Apr 2031 \(announced by PNGEC\)\. This site will list candidates once/);
+  d.dates.shift();
+  assert.match(fill("{{@candidates}}", d, "t.html"), /Candidates are not listed yet\. This site will list/);
+  assert.match(renderPages().get("index.html"), /Candidates are not listed yet/);
+});
