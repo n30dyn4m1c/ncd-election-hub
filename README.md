@@ -33,6 +33,7 @@ fact such as a polling date is written once and used everywhere.
 | `scripts/validate-data.mjs` | Checks the data: shapes, that every source id resolves, and that only officially sourced dates leave `unconfirmed` |
 | `scripts/check-site.mjs` | Checks the built pages: `lang`, title, description, one `h1`, independence footer, internal links, no third-party resources, gzip budgets |
 | `scripts/check-browser.mjs` | Loads each page in Chromium at 360 px, with and without JavaScript, and runs axe-core in light and dark |
+| `SPECS.md`, `TODO.md` | Plan and task list for the run that cuts the site to five pages. Deleted when it finishes |
 | `tests/` | `node:test` suites, including the Count Lab engine golden baseline. `tests/fixture.mjs` is invented data for tests, so editing `data/` never breaks them |
 
 Pages use `{{@token}}` placeholders that the build fills from `data/`, for
