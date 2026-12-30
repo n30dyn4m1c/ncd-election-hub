@@ -74,3 +74,7 @@ Change only `data/*.json` and the corrections in `src/about.mjs` until both are 
 
 - Commit subject: imperative, plain-English description of the user-visible effect (e.g. "Show a contact email in every footer and on the about page"). The body explains why in short bullets or prose.
 - CI (`.github/workflows/pages.yml`) runs `check` on every PR and every push to `main`. It does not run the browser check. Deploy happens only from `main` after `check` passes, so a red check blocks publishing. `main` has no other gate: run `npm run check:browser` yourself before merging a layout or CSS change.
+
+## Decisions
+
+- [docs/DECISIONS.md](docs/DECISIONS.md): what Neo has decided. Read it before starting, and add an entry when Neo makes a decision.
